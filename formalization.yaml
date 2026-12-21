@@ -18,12 +18,12 @@ sources:
   - title: "Optimal competitive ratios for deterministic strategy-proof facility reallocation on the line"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/arxiv-2103-12894-facility-reallocation-on-the-li-disprove"
+    id: "https://doi.org/10.5281/zenodo.25480234"
     type: paper
-    location: "https://mathdiscoveries.org/results/arxiv-2103-12894-facility-reallocation-on-the-li-disprove"
+    location: "https://doi.org/10.5281/zenodo.25480234"
     relationship: formalizes
     author_endorsement: participated
-    note: "Companion research destination formalizing 1 main theorem (C6) and 5 supporting propositions (C1-C5; 6/6 compared declarations) resolving De Keijzer and Wojtczak's conjecture. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "Companion research destination formalizing 1 main theorem (C6) and 5 supporting propositions (C1-C5; 6/6 compared declarations) resolving De Keijzer and Wojtczak's conjecture. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/arxiv-2103-12894-facility-reallocation-on-the-li-disprove."
   - title: "Facility Reallocation on the Line"
     authors:
       - "Bart de Keijzer"

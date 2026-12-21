@@ -120,6 +120,6 @@ By the triangle inequality, movement increases by at most \(2\sum_t r_t\) from t
 \]
 Taking an optimal comparator completes the proof. All-zero relative reports also give zero cost.
 
-## Scope of the executable checks
+## Scope of the formal verification
 
-The accompanying script checks the local inequalities, finite summations and algebra used here. The arguments for arbitrary histories and real reports are the inductions and inequalities above.
+All local inequalities, finite summations, adaptive tree bounds, and algebraic steps are formally proved in the archived pure-kernel Lean 4 formalization (`FacilityReallocation/*.lean`, `FacilityReallocation/Sanity.lean`, and `FacilityReallocation/Verify.lean`), with archived build and axiom-audit evidence in `FacilityReallocation/receipt.json`. The arguments for arbitrary horizons, histories, and real reports are the inductions and inequalities proved in Lean above.

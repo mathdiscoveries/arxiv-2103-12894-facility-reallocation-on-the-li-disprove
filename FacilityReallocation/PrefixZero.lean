@@ -329,8 +329,10 @@ lemma prefix_zero_at_zero {n T : ℕ} (hn : 0 < n) (_hT : 2 ≤ T)
           rw [hpast, hx₁_val, hx₁_t, hx₂_t, sub_self, abs_zero, zero_sub, abs_neg] at hpre
           linarith
 
-/-- `C3`: If `ρ_{n,T,s}(M) < R_n`, then on any prefix `m < T` with at most `⌈n/2⌉` reports
-    different from `s` at each stage, every output through `m` equals `s`. -/
+/-- `C3`: For fixed horizon `T ≥ 2`, if a deterministic online individually strategy-proof mechanism
+    `M` satisfies strict improvement `ρ_{n,T,s}(M) < R_n`, then on any proper prefix of length
+    `m < T` with at most `⌈n/2⌉` reports different from `s` at each stage, every output at stages
+    `u < m` equals `s`. -/
 theorem prefix_stays_at_start_of_strict_improvement
     {n T : ℕ} (hn : 0 < n) (hT : 2 ≤ T) (s : ℝ)
     (M : OnlineMechanism n T) (hsp : IsStrategyProof M)

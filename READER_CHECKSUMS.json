@@ -4,11 +4,41 @@
   "files": [
     {
       "path": ".zenodo.json",
-      "source_sha256": "49eb3e25277e747254f47381949ef80ad7e2cc748834e3663e6fd7111af28248",
+      "source_sha256": "f2a1576e6476455b75ec16cc7d4b930148697cc40cd84c47efcc3811acfba728",
       "source_lines": 63,
-      "reader_sha256": "8a9b8ad800a8bc714ae1afac8672f81a8cd615436cdc48a236c17bec1986aee4",
+      "reader_sha256": "742305d5837bcfa3386a815528c8509b2e40886e8b0c292d2624636ad5347c92",
       "reader_lines": 68,
       "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "CITATION.cff",
+      "source_sha256": "b0b2999cd25805beaed6a99ff27fd10ff9d32c7b9b2b63b44ecdbb47dfc2ed72",
+      "source_lines": 11,
+      "reader_sha256": "c1ce9213a36a19c2fcae4e87e505d7c7ea1803da1fb4be4bd15247a065888684",
+      "reader_lines": 10,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "FacilityReallocation/PrefixZero.lean",
+      "source_sha256": "d3ad694bd7ecd1b1f2cb51c31ed4502670fdb575b66a2f43641502cc84f806fa",
+      "source_lines": 534,
+      "reader_sha256": "d3ad694bd7ecd1b1f2cb51c31ed4502670fdb575b66a2f43641502cc84f806fa",
+      "reader_lines": 534,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "163674d8c4f550fb8ec2875006de79c559c8c83e67db42e8eb44652e3914548a",
+      "dossier_code_sha256": "2a6bcb16c315cc20f6d064f5711a28fac43ff8cfd23b8af653d590fdd9bc41e1",
+      "dossier_doc_slots": [
+        [
+          317,
+          false,
+          "decl_doc"
+        ],
+        [
+          348,
+          false,
+          "decl_doc"
+        ]
+      ]
     },
     {
       "path": "FacilityReallocation/fidelity-packet-record.json",
@@ -22,31 +52,31 @@
       "path": "FacilityReallocation/fidelity.json",
       "source_sha256": "293586026e4be73a96163b016e71e0d8bde93f1b591a72bfb2c57cc7c022f813",
       "source_lines": 287,
-      "reader_sha256": "2e6c76c713c754fc54c33c66313060f96bf983fd8d1fdef06b5e2351a4d619af",
-      "reader_lines": 251,
-      "summary": "standalone reader metadata export"
+      "reader_sha256": "c5173163e6ec5ea0701200a76e828fe402ac54f69155ddd3acea03b05598d6d0",
+      "reader_lines": 252,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "FacilityReallocation/receipt.json",
-      "source_sha256": "d5f09a22b216227061ebcbec7065e6e21815172a4056631308ce72164421dbbd",
-      "source_lines": 1594,
-      "reader_sha256": "61b0e35e3899a9b97d5938b135bb9496187bc4f688ccd552d1a74af8bb2206ad",
+      "source_sha256": "8cccfeb541a4b2ef453174070530197a32eff995ae2e308eb9dfda9f20e84ff1",
+      "source_lines": 1604,
+      "reader_sha256": "2aa74e0dbfb238a81c0cf0329f6ba2ae04ba17ecb7337bf21eae0bb1cca74ebb",
       "reader_lines": 1459,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "README.md",
-      "source_sha256": "9f1aa32114f546d2a2c41429e5e34e511bd2a606809d0c28f24780c597cae2a8",
+      "source_sha256": "4cd53b4ad52513e88c2de329a00743f13845911967f47e8c3f2e1731469eeeb3",
       "source_lines": 59,
-      "reader_sha256": "491bf9067661b5272871b2429589cc512365d51f79c5d2fbc54b3af4ef211ea4",
+      "reader_sha256": "39be36f628121ac6faad402dfc7c35382f58e96f88d62b9c657db59d6513d58f",
       "reader_lines": 61,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "962d8419c9cd8238ee45dbfb88040591ccbdc65aa9d4730ae2c90ce307f8d860",
+      "source_sha256": "31c1714a7a9c3dbd0a07a4935d75ee3cae8eed2ae4ee423fd7f4f8ad34046ec6",
       "source_lines": 186,
-      "reader_sha256": "d17f374faf98a29566df01dde4f9d0aee924ef6292b5f15996ddb85dcda893c9",
+      "reader_sha256": "0e63d3f4e452308fc2a2512e3e7ea784930f3ece3e2b2ec173f2fb2337bbf645",
       "reader_lines": 186,
       "summary": "standalone reader metadata export"
     }

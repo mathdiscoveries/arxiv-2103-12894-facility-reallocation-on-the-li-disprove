@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "FacilityReallocation",
   "spec_module": "Challenge",
-  "sources_sha256": "c80bfc46e58db635e59b080bb05de3b18c3628bd56bf15e2881178114d82b3d2",
+  "sources_sha256": "216be9a3162d1cd4d29825e830c0d11fed95d1d244f42bfe217b757308d8ba9e",
   "discipline": "econ-finance",
   "scope": {
     "axiom_reports": 70,
@@ -247,5 +247,6 @@
   ],
   "external_hypotheses": [],
   "open_problems": [],
-  "out_of_scope_note": "One facility on ℝ with deterministic online individually strategy-proof mechanisms without transfers. The competitive ratio is multiplicative over positive-optimum inputs with no additive term. Offline competitors, randomized rules, coalitional or group-strategy-proof guarantees and bounded-domain mechanisms are outside scope. The benchmark is offline."
+  "out_of_scope_note": "One facility on ℝ with deterministic online individually strategy-proof mechanisms without transfers. The competitive ratio is multiplicative over positive-optimum inputs with no additive term. Offline competitors, randomized rules, coalitional or group-strategy-proof guarantees and bounded-domain mechanisms are outside scope. The benchmark is offline.",
+  "shipped_source_files": 10
 }

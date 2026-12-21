@@ -219,7 +219,7 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "FacilityReallocation/Sanity.lean",
   "source_files": 10,
-  "sources_sha256": "c80bfc46e58db635e59b080bb05de3b18c3628bd56bf15e2881178114d82b3d2",
+  "sources_sha256": "216be9a3162d1cd4d29825e830c0d11fed95d1d244f42bfe217b757308d8ba9e",
   "per_file_sha256": {
     "FacilityReallocation.lean": "36a12ca6de78badeb50b944bb3d267eeeb6b5f706558f4e175809a4e0f1fba20",
     "FacilityReallocation/Basic.lean": "6ff85e7045d071f6b09c087c8d702888cb01731af5c679d0e75e4a3213fccbe7",
@@ -228,7 +228,7 @@
     "FacilityReallocation/Incentives.lean": "a01385e68b82c3b023ab89d5d64cd5610722626a664b044c46b166aeb4f1bf1f",
     "FacilityReallocation/Main.lean": "f73749ebf7fa73861fd97262f4d7c5669aa943b5010a8cd92715a04ad99ad2f5",
     "FacilityReallocation/MedianAttainment.lean": "ca70c7473d8a2f60d39fd2f6e8867e655341534d66949705b51085da92236961",
-    "FacilityReallocation/PrefixZero.lean": "163674d8c4f550fb8ec2875006de79c559c8c83e67db42e8eb44652e3914548a",
+    "FacilityReallocation/PrefixZero.lean": "d3ad694bd7ecd1b1f2cb51c31ed4502670fdb575b66a2f43641502cc84f806fa",
     "FacilityReallocation/Sanity.lean": "adcf607531a7333f0050a4001f804aeea021642b0d53325ff26164c1d0ce171b",
     "FacilityReallocation/Verify.lean": "15a132903f61ec3291e0db239a02da255716da753d7f5e7e098e0261872cc240"
   },
@@ -241,7 +241,7 @@
     "FacilityReallocation/Incentives.lean": "a01385e68b82c3b023ab89d5d64cd5610722626a664b044c46b166aeb4f1bf1f",
     "FacilityReallocation/Main.lean": "f73749ebf7fa73861fd97262f4d7c5669aa943b5010a8cd92715a04ad99ad2f5",
     "FacilityReallocation/MedianAttainment.lean": "ca70c7473d8a2f60d39fd2f6e8867e655341534d66949705b51085da92236961",
-    "FacilityReallocation/PrefixZero.lean": "163674d8c4f550fb8ec2875006de79c559c8c83e67db42e8eb44652e3914548a",
+    "FacilityReallocation/PrefixZero.lean": "d3ad694bd7ecd1b1f2cb51c31ed4502670fdb575b66a2f43641502cc84f806fa",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
     "lake-manifest.json": "43162fcef62a7174f1f393f4662c51db84cd79e5c3216926381d35a49517d6f4"
   },

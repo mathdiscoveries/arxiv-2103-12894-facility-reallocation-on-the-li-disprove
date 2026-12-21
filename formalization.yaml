@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "Optimal Competitive Ratios for Deterministic Strategy-Proof Facility Reallocation on the Line"
-  description: "Unconditional pure-kernel Lean 4 formalization proving 1 main theorem (C6) and 5 supporting propositions (C1-C5; 6/6 compared declarations) for De Keijzer and Wojtczak's conjecture (arXiv:2103.12894v1, Section 7). Among deterministic online individually strategy-proof mechanisms without transfers on the real line for n >= 1 agents, under the purely multiplicative worst-case competitive ratio over positive-optimum inputs across all horizons T >= 1 and real starts s, the optimal ratio is R_n = (n + 3)/(n + 1) for odd n and (n + 4)/n for even n, attained by the stagewise lower-median rule (C2, C6). C1 proves offline cost attainment, C3 proves strict improvement below R_n forces staying at the start on prefixes with at most ceil(n/2) deviations per stage, C4 proves the tight R_n lower bound for odd n at every T >= 2, and C5 proves R_{2k} <= rho_{2k,T,s}(M) + 8/(k sqrt(T-1)) for even n = 2k and T >= 2 via an adaptive test/reset tree and finite Bernoulli averaging. Companion page: https://mathdiscoveries.org/results/arxiv-2103-12894-facility-reallocation-on-the-li-disprove"
+  description: "Unconditional pure-kernel Lean 4 formalization proving 1 main theorem (C6) and 5 supporting propositions (C1-C5; 6/6 compared declarations) for De Keijzer and Wojtczak's conjecture (arXiv:2103.12894v1, Section 7). Among deterministic online individually strategy-proof mechanisms without transfers on R for n >= 1 agents, the optimal multiplicative competitive ratio over all horizons T >= 1 and starts s is R_n = (n + 3)/(n + 1) for odd n and (n + 4)/n for even n, attained by the stagewise lower-median rule (C2, C6). C1 proves offline cost attainment; C3 proves that at fixed horizon T >= 2 a deterministic online individually strategy-proof mechanism with ratio below R_n stays at the start on every proper prefix of length m < T with at most ceil(n/2) deviations per stage; C4 proves the tight odd-n bound for T >= 2; C5 proves R_{2k} <= rho_{2k,T,s}(M) + 8/(k sqrt(T-1)) for even n = 2k and T >= 2. Companion page: https://mathdiscoveries.org/results/arxiv-2103-12894-facility-reallocation-on-the-li-disprove"
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -175,7 +175,7 @@ alignment:
     - name: "lowerMedian_attains_ratio"
       informal: "For every n >= 1, T >= 1, and start s in R, the stagewise lower-median mechanism is individually strategy-proof, has competitive ratio rho_{n,T,s} <= R_n, and incurs zero cost on zero-optimum inputs."
     - name: "prefix_stays_at_start_of_strict_improvement"
-      informal: "For every n >= 1, T >= 2, start s in R, and deterministic online strategy-proof mechanism M with rho_{n,T,s}(M) < R_n, on any prefix of length m < T with at most ceil(n/2) reports different from s at each stage, every output through stage m equals s."
+      informal: "For every n >= 1, fixed horizon T >= 2, start s in R, and deterministic online individually strategy-proof mechanism M with rho_{n,T,s}(M) < R_n, on any proper prefix of length m < T with at most ceil(n/2) reports different from s at each stage, every output at stages u < m equals s."
     - name: "odd_competitive_ratio_lower_bound"
       informal: "For every odd n >= 1, T >= 2, start s in R, and deterministic online strategy-proof mechanism M, rho_{n,T,s}(M) >= R_n = (n + 3)/(n + 1)."
     - name: "even_finite_horizon_lower_bound"

@@ -1,0 +1,352 @@
+@FacilityReallocation.abs_report_sub_start_le_socialCost : ∀ {n T : ℕ} (s : ℝ) (x : Fin n → Fin T → ℝ) (v : Fin T → ℝ)
+  (i : Fin n) (t : Fin T), |x i t - s| ≤ 2 * FacilityReallocation.socialCost s x v
+@FacilityReallocation.abs_sub_start_le_socialCost : ∀ {n T : ℕ} (s : ℝ) (x : Fin n → Fin T → ℝ) (v : Fin T → ℝ)
+  (t : Fin T), |v t - s| ≤ FacilityReallocation.socialCost s x v
+@FacilityReallocation.bernWeight_nonneg : ∀ {L : ℕ} {p : ℝ},
+  0 ≤ p → p ≤ 1 → ∀ (ω : Fin L → Bool), 0 ≤ FacilityReallocation.bernWeight p ω
+@FacilityReallocation.bernWeight_update_true_false : ∀ {L : ℕ} (p : ℝ) (ω : Fin L → Bool) (t : Fin L),
+  FacilityReallocation.bernWeight p (Function.update ω t true) +
+      FacilityReallocation.bernWeight p (Function.update ω t false) =
+    ∏ s ∈ Finset.univ.erase t, if ω s = true then p else 1 - p
+@FacilityReallocation.bern_marginal_coord : ∀ {L : ℕ} (p : ℝ) (t : Fin L) (f : (Fin L → Bool) → ℝ),
+  (∀ (ω : Fin L → Bool), f (Function.update ω t false) = f ω) →
+    (∑ ω, FacilityReallocation.bernWeight p ω * if ω t = true then f ω else 0) =
+      p * ∑ ω, FacilityReallocation.bernWeight p ω * f ω
+@FacilityReallocation.branchD_congr_of_lt : ∀ {k L T : ℕ} (hT : L + 1 = T)
+  (M : FacilityReallocation.OnlineMechanism (2 * k) T) (ω₁ ω₂ : Fin L → Bool) (t : Fin L),
+  (∀ (s : Fin L), ↑s < ↑t → ω₁ s = ω₂ s) →
+    FacilityReallocation.branchD hT M ω₁ t = FacilityReallocation.branchD hT M ω₂ t
+@FacilityReallocation.branchProfile_last : ∀ {k L T : ℕ} (hT : L + 1 = T)
+  (M : FacilityReallocation.OnlineMechanism (2 * k) T) (ω : Fin L → Bool) (i : Fin (2 * k)),
+  FacilityReallocation.branchProfile hT M ω i ⟨L, ⋯⟩ = 1
+@FacilityReallocation.branchY_test_eq_branchZ : ∀ {k L T : ℕ} (hT : L + 1 = T)
+  {M : FacilityReallocation.OnlineMechanism (2 * k) T},
+  FacilityReallocation.IsStrategyProof M →
+    ∀ (ω : Fin L → Bool) (t : Fin L),
+      ω t = true → FacilityReallocation.branchY hT M ω ⟨↑t, ⋯⟩ = FacilityReallocation.branchZ hT M ω t
+@FacilityReallocation.branchZ_congr_of_lt : ∀ {k L T : ℕ} (hT : L + 1 = T)
+  (M : FacilityReallocation.OnlineMechanism (2 * k) T) (ω₁ ω₂ : Fin L → Bool) (t : Fin L),
+  (∀ (s : Fin L), ↑s < ↑t → ω₁ s = ω₂ s) →
+    FacilityReallocation.branchZ hT M ω₁ t = FacilityReallocation.branchZ hT M ω₂ t
+@FacilityReallocation.branch_comparator_cost : ∀ {k L T : ℕ},
+  0 < k →
+    ∀ (hT : L + 1 = T) (M : FacilityReallocation.OnlineMechanism (2 * k) T) (ω : Fin L → Bool),
+      (FacilityReallocation.socialCost 0 (FacilityReallocation.branchProfile hT M ω) fun x => 1) =
+        1 + ↑k * FacilityReallocation.branchA hT M ω
+@FacilityReallocation.branch_ratio_inequalities : ∀ {k L T : ℕ},
+  0 < k →
+    ∀ (hT : L + 1 = T) {M : FacilityReallocation.OnlineMechanism (2 * k) T},
+      FacilityReallocation.IsStrategyProof M →
+        ∀ {R : ℝ},
+          0 ≤ R →
+            FacilityReallocation.compRatio 0 M ≤ ENNReal.ofReal R →
+              ∀ (ω : Fin L → Bool),
+                2 * ↑k * FacilityReallocation.branchB hT M ω ≤ R * (1 + ↑k * FacilityReallocation.branchA hT M ω) ∧
+                  (↑k + 2 - ↑k * R) * FacilityReallocation.branchA hT M ω ≤
+                    R + 1 + 2 * FacilityReallocation.branchJ hT M ω
+@FacilityReallocation.branch_service_cost : ∀ {k L T : ℕ} (hT : L + 1 = T)
+  {M : FacilityReallocation.OnlineMechanism (2 * k) T},
+  FacilityReallocation.IsStrategyProof M →
+    ∀ (ω : Fin L → Bool),
+      ∑ u, ∑ i, |FacilityReallocation.branchY hT M ω u - FacilityReallocation.branchProfile hT M ω i u| =
+        ↑k * FacilityReallocation.branchA hT M ω + 2 * ↑k * FacilityReallocation.branchB hT M ω
+@FacilityReallocation.card_ge_lowerMedian : ∀ {n : ℕ} (hn : 0 < n) (a : Fin n → ℝ),
+  n + 1 - (n + 1) / 2 ≤ {i | FacilityReallocation.lowerMedian hn a ≤ a i}.card
+@FacilityReallocation.card_gt_lowerMedian : ∀ {n : ℕ} (hn : 0 < n) (a : Fin n → ℝ),
+  {i | FacilityReallocation.lowerMedian hn a < a i}.card ≤ n - (n + 1) / 2
+@FacilityReallocation.card_le_lowerMedian : ∀ {n : ℕ} (hn : 0 < n) (a : Fin n → ℝ),
+  (n + 1) / 2 ≤ {i | a i ≤ FacilityReallocation.lowerMedian hn a}.card
+@FacilityReallocation.card_lt_lowerMedian : ∀ {n : ℕ} (hn : 0 < n) (a : Fin n → ℝ),
+  {i | a i < FacilityReallocation.lowerMedian hn a}.card + 1 ≤ (n + 1) / 2
+@FacilityReallocation.compRatio_le_of_bound : ∀ {n T : ℕ} {s R : ℝ},
+  0 ≤ R →
+    ∀ {M : FacilityReallocation.OnlineMechanism n T},
+      (∀ (x : Fin n → Fin T → ℝ),
+          0 < FacilityReallocation.optCost s x →
+            FacilityReallocation.socialCost s x (M.eval x) ≤ R * FacilityReallocation.optCost s x) →
+        FacilityReallocation.compRatio s M ≤ ENNReal.ofReal R
+@FacilityReallocation.compRatio_shiftMech : ∀ {n T : ℕ} (s : ℝ) (M : FacilityReallocation.OnlineMechanism n T),
+  FacilityReallocation.compRatio 0 (FacilityReallocation.shiftMech s M) = FacilityReallocation.compRatio s M
+@FacilityReallocation.continuous_prevPos : ∀ {T : ℕ} (s : ℝ) (t : Fin T),
+  Continuous fun v => FacilityReallocation.prevPos s v t
+@FacilityReallocation.continuous_socialCost : ∀ {n T : ℕ} (s : ℝ) (x : Fin n → Fin T → ℝ),
+  Continuous (FacilityReallocation.socialCost s x)
+@FacilityReallocation.even_finite_horizon_lower_bound : ∀ {k T : ℕ},
+  0 < k →
+    2 ≤ T →
+      ∀ (s : ℝ) (M : FacilityReallocation.OnlineMechanism (2 * k) T),
+        FacilityReallocation.IsStrategyProof M →
+          ENNReal.ofReal (FacilityReallocation.optRatio (2 * k)) ≤
+            FacilityReallocation.compRatio s M + ENNReal.ofReal (8 / (↑k * √(↑T - 1)))
+@FacilityReallocation.even_tree_algebra : ∀ {k L R : ℝ},
+  1 ≤ k →
+    1 ≤ R →
+      ∀ {δ D ES EB EJ : ℝ},
+        δ = k + 2 - k * R →
+          0 < δ →
+            D = δ / 4 * ES →
+              EJ ≤ δ / 4 * D →
+                L ≤ 2 * ES - D + EB → 2 * k * EB ≤ R * (1 + k * D) → δ * D ≤ R + 1 + 2 * EJ → δ ^ 2 * L ≤ 64
+@FacilityReallocation.exists_real_bound_of_compRatio_lt : ∀ {n T : ℕ},
+  0 < n →
+    0 < T →
+      ∀ {s B : ℝ} {M : FacilityReallocation.OnlineMechanism n T},
+        FacilityReallocation.compRatio s M < ENNReal.ofReal B →
+          ∃ R, 1 ≤ R ∧ R < B ∧ FacilityReallocation.compRatio s M = ENNReal.ofReal R
+@FacilityReallocation.exists_superset_card : ∀ {n : ℕ} (A : Finset (Fin n)) (h : ℕ),
+  A.card ≤ h → h ≤ n → ∃ S, A ⊆ S ∧ S.card = h
+FacilityReallocation.familyCompRatio_lower_bound : ∀ (n : ℕ),
+  0 < n →
+    ∀ (M : (T : ℕ) → 0 < T → ℝ → FacilityReallocation.OnlineMechanism n T),
+      (∀ (T : ℕ) (hT : 0 < T) (s : ℝ), FacilityReallocation.IsStrategyProof (M T hT s)) →
+        ENNReal.ofReal (FacilityReallocation.optRatio n) ≤ FacilityReallocation.familyCompRatio M
+@FacilityReallocation.key_inequality_branch : ∀ {k L T : ℕ},
+  0 < k →
+    ∀ (hT : L + 1 = T),
+      2 ≤ T →
+        ∀ {M : FacilityReallocation.OnlineMechanism (2 * k) T},
+          FacilityReallocation.IsStrategyProof M →
+            ∀ {R : ℝ},
+              0 ≤ R →
+                R < FacilityReallocation.optRatio (2 * k) →
+                  FacilityReallocation.compRatio 0 M ≤ ENNReal.ofReal R →
+                    ∀ (ω : Fin L → Bool),
+                      ↑L ≤
+                        2 * ∑ t, FacilityReallocation.branchD hT M ω t - FacilityReallocation.branchA hT M ω +
+                          FacilityReallocation.branchB hT M ω
+FacilityReallocation.lowerMedianMech_isStrategyProof : ∀ (n : ℕ) (hn : 0 < n) (T : ℕ),
+  FacilityReallocation.IsStrategyProof (FacilityReallocation.lowerMedianMech n hn T)
+@FacilityReallocation.lowerMedian_attains_ratio : ∀ {n T : ℕ} (hn : 0 < n),
+  0 < T →
+    ∀ (s : ℝ),
+      FacilityReallocation.IsStrategyProof (FacilityReallocation.lowerMedianMech n hn T) ∧
+        FacilityReallocation.compRatio s (FacilityReallocation.lowerMedianMech n hn T) ≤
+            ENNReal.ofReal (FacilityReallocation.optRatio n) ∧
+          ∀ (x : Fin n → Fin T → ℝ),
+            FacilityReallocation.optCost s x = 0 →
+              FacilityReallocation.socialCost s x ((FacilityReallocation.lowerMedianMech n hn T).eval x) = 0
+@FacilityReallocation.lowerMedian_const : ∀ {n : ℕ} (hn : 0 < n) (c : ℝ),
+  (FacilityReallocation.lowerMedian hn fun x => c) = c
+@FacilityReallocation.lowerMedian_service_bounds : ∀ {n : ℕ} (hn : 0 < n) (a : Fin n → ℝ) (v : ℝ),
+  ↑((n + 1) / 2) * |FacilityReallocation.lowerMedian hn a - v| ≤ ∑ i, |v - a i| ∧
+    ∑ i, |FacilityReallocation.lowerMedian hn a - a i| ≤
+      ∑ i, |v - a i| + (↑n - 2 * ↑((n + 1) / 2)) * |FacilityReallocation.lowerMedian hn a - v|
+@FacilityReallocation.lowerMedian_single_strategyProof : ∀ {n : ℕ} (hn : 0 < n) (a : Fin n → ℝ) (i : Fin n) (b : ℝ),
+  |a i - FacilityReallocation.lowerMedian hn a| ≤ |a i - FacilityReallocation.lowerMedian hn (Function.update a i b)|
+@FacilityReallocation.lowerMedian_socialCost_le : ∀ {n T : ℕ} (hn : 0 < n) (s : ℝ) (x : Fin n → Fin T → ℝ)
+  (v : Fin T → ℝ),
+  FacilityReallocation.socialCost s x ((FacilityReallocation.lowerMedianMech n hn T).eval x) ≤
+    FacilityReallocation.optRatio n * FacilityReallocation.socialCost s x v
+@FacilityReallocation.monotone_single : ∀ {n T : ℕ} {M : FacilityReallocation.OnlineMechanism n T},
+  FacilityReallocation.IsStrategyProof M →
+    ∀ (x : Fin n → Fin T → ℝ) (i : Fin n) (t : Fin T) (b : ℝ),
+      x i t ≤ b → M.eval x t ≤ M.eval (Function.update x i (Function.update (x i) t b)) t
+@FacilityReallocation.movement_lower_bound : ∀ {k L T : ℕ} (hT : L + 1 = T)
+  {M : FacilityReallocation.OnlineMechanism (2 * k) T},
+  FacilityReallocation.IsStrategyProof M →
+    ∀ (ω : Fin L → Bool),
+      2 * FacilityReallocation.branchA hT M ω - 2 * FacilityReallocation.branchJ hT M ω -
+            2 * FacilityReallocation.branchB hT M ω -
+          1 ≤
+        ∑ u,
+          |FacilityReallocation.branchY hT M ω u -
+              FacilityReallocation.prevPos 0 (FacilityReallocation.branchY hT M ω) u|
+@FacilityReallocation.movement_prefix_bound : ∀ {T : ℕ} (s : ℝ) (v : Fin T → ℝ) (k : ℕ) (hk : k < T),
+  |v ⟨k, hk⟩ - s| ≤ ∑ t with ↑t ≤ k, |v t - FacilityReallocation.prevPos s v t|
+@FacilityReallocation.odd_competitive_ratio_lower_bound : ∀ {n T : ℕ},
+  Odd n →
+    2 ≤ T →
+      ∀ (s : ℝ) (M : FacilityReallocation.OnlineMechanism n T),
+        FacilityReallocation.IsStrategyProof M →
+          ENNReal.ofReal (FacilityReallocation.optRatio n) ≤ FacilityReallocation.compRatio s M
+@FacilityReallocation.one_le_compRatio : ∀ {n T : ℕ},
+  0 < n → 0 < T → ∀ (s : ℝ) (M : FacilityReallocation.OnlineMechanism n T), 1 ≤ FacilityReallocation.compRatio s M
+@FacilityReallocation.optCost_attained : ∀ {n T : ℕ} (s : ℝ) (x : Fin n → Fin T → ℝ),
+  ∃ v, FacilityReallocation.socialCost s x v = FacilityReallocation.optCost s x
+@FacilityReallocation.optCost_eq_zero_iff : ∀ {n T : ℕ} (s : ℝ) (x : Fin n → Fin T → ℝ),
+  FacilityReallocation.optCost s x = 0 ↔ ∀ (i : Fin n) (t : Fin T), x i t = s
+@FacilityReallocation.optCost_le : ∀ {n T : ℕ} (s : ℝ) (x : Fin n → Fin T → ℝ) (v : Fin T → ℝ),
+  FacilityReallocation.optCost s x ≤ FacilityReallocation.socialCost s x v
+@FacilityReallocation.optCost_nonneg : ∀ {n T : ℕ} (s : ℝ) (x : Fin n → Fin T → ℝ), 0 ≤ FacilityReallocation.optCost s x
+@FacilityReallocation.optCost_pos_iff : ∀ {n T : ℕ} (s : ℝ) (x : Fin n → Fin T → ℝ),
+  0 < FacilityReallocation.optCost s x ↔ ∃ i t, x i t ≠ s
+@FacilityReallocation.optCost_shift : ∀ {n T : ℕ} (s : ℝ) (x : Fin n → Fin T → ℝ),
+  (FacilityReallocation.optCost s fun i u => x i u + s) = FacilityReallocation.optCost 0 x
+@FacilityReallocation.optRatio_eq_ceil_formula : ∀ {n : ℕ},
+  0 < n → FacilityReallocation.optRatio n = (↑n - ↑((n + 1) / 2) + 2) / ↑((n + 1) / 2)
+@FacilityReallocation.optRatio_ge_one : ∀ {n : ℕ}, 0 < n → 1 ≤ FacilityReallocation.optRatio n
+@FacilityReallocation.optRatio_pos : ∀ {n : ℕ}, 0 < n → 0 < FacilityReallocation.optRatio n
+FacilityReallocation.optimal_competitive_ratio : ∀ (n : ℕ) (hn : 0 < n),
+  (∀ (T : ℕ), 0 < T → FacilityReallocation.IsStrategyProof (FacilityReallocation.lowerMedianMech n hn T)) ∧
+    (∀ (T : ℕ),
+        0 < T →
+          ∀ (s : ℝ) (x : Fin n → Fin T → ℝ),
+            FacilityReallocation.optCost s x = 0 →
+              FacilityReallocation.socialCost s x ((FacilityReallocation.lowerMedianMech n hn T).eval x) = 0) ∧
+      (FacilityReallocation.familyCompRatio fun T x x_1 => FacilityReallocation.lowerMedianMech n hn T) =
+          ENNReal.ofReal (FacilityReallocation.optRatio n) ∧
+        ∀ (M : (T : ℕ) → 0 < T → ℝ → FacilityReallocation.OnlineMechanism n T),
+          (∀ (T : ℕ) (hT : 0 < T) (s : ℝ), FacilityReallocation.IsStrategyProof (M T hT s)) →
+            ENNReal.ofReal (FacilityReallocation.optRatio n) ≤ FacilityReallocation.familyCompRatio M
+@FacilityReallocation.prefixProfile_congr_of_lt : ∀ {k L T : ℕ} (hT : L + 1 = T)
+  (M : FacilityReallocation.OnlineMechanism (2 * k) T) (ω₁ ω₂ : Fin L → Bool) (m : ℕ),
+  (∀ (s : Fin L), ↑s < m → ω₁ s = ω₂ s) →
+    FacilityReallocation.prefixProfile hT M ω₁ m = FacilityReallocation.prefixProfile hT M ω₂ m
+@FacilityReallocation.prefixProfile_ge : ∀ {k L T : ℕ} (hT : L + 1 = T)
+  (M : FacilityReallocation.OnlineMechanism (2 * k) T) (ω : Fin L → Bool) (m : ℕ) (i : Fin (2 * k)) (u : Fin T),
+  m ≤ ↑u → FacilityReallocation.prefixProfile hT M ω m i u = if ↑u < L then FacilityReallocation.refStage k i else 1
+@FacilityReallocation.prefixProfile_lt_eq : ∀ {k L T : ℕ} (hT : L + 1 = T)
+  (M : FacilityReallocation.OnlineMechanism (2 * k) T) (ω : Fin L → Bool) (m₁ m₂ : ℕ),
+  m₁ ≤ m₂ →
+    ∀ (i : Fin (2 * k)) (u : Fin T),
+      ↑u < m₁ → FacilityReallocation.prefixProfile hT M ω m₂ i u = FacilityReallocation.prefixProfile hT M ω m₁ i u
+@FacilityReallocation.prefixProfile_stage_eq : ∀ {k L T : ℕ} (hT : L + 1 = T)
+  (M : FacilityReallocation.OnlineMechanism (2 * k) T) (ω : Fin L → Bool) (t : Fin L) (i : Fin (2 * k)),
+  FacilityReallocation.branchProfile hT M ω i ⟨↑t, ⋯⟩ =
+    if ω t = true then if ↑i < k then FacilityReallocation.branchZ hT M ω t else 1 else 1
+@FacilityReallocation.prefix_stays_at_start_of_strict_improvement : ∀ {n T : ℕ},
+  0 < n →
+    2 ≤ T →
+      ∀ (s : ℝ) (M : FacilityReallocation.OnlineMechanism n T),
+        FacilityReallocation.IsStrategyProof M →
+          FacilityReallocation.compRatio s M < ENNReal.ofReal (FacilityReallocation.optRatio n) →
+            ∀ m < T,
+              ∀ (x : Fin n → Fin T → ℝ),
+                (∀ (u : Fin T), ↑u < m → {i | x i u ≠ s}.card ≤ (n + 1) / 2) → ∀ (u : Fin T), ↑u < m → M.eval x u = s
+@FacilityReallocation.prefix_strategyProof : ∀ {n T : ℕ} {M : FacilityReallocation.OnlineMechanism n T},
+  FacilityReallocation.IsStrategyProof M →
+    ∀ (m : ℕ) (x : Fin n → Fin T → ℝ) (i : Fin n) (u : Fin T → ℝ),
+      ∑ t with ↑t < m, |x i t - M.eval x t| ≤ ∑ t with ↑t < m, |x i t - M.eval (Function.update x i u) t|
+@FacilityReallocation.prefix_zero_at_zero : ∀ {n T : ℕ},
+  0 < n →
+    2 ≤ T →
+      ∀ {M : FacilityReallocation.OnlineMechanism n T},
+        FacilityReallocation.IsStrategyProof M →
+          ∀ {R : ℝ},
+            0 ≤ R →
+              R < FacilityReallocation.optRatio n →
+                FacilityReallocation.compRatio 0 M ≤ ENNReal.ofReal R →
+                  ∀ (t : ℕ) (ht : t + 1 < T) (x : Fin n → Fin T → ℝ),
+                    (∀ (u : Fin T), ↑u ≤ t → {i | x i u ≠ 0}.card ≤ (n + 1) / 2) → M.eval x ⟨t, ⋯⟩ = 0
+@FacilityReallocation.prevPos_diff_sum_le : ∀ {T : ℕ} (s : ℝ) (m v : Fin T → ℝ),
+  ∑ t, |FacilityReallocation.prevPos s v t - FacilityReallocation.prevPos s m t| ≤ ∑ t, |v t - m t|
+@FacilityReallocation.prevPos_shift : ∀ {T : ℕ} (s : ℝ) (v : Fin T → ℝ) (t : Fin T),
+  FacilityReallocation.prevPos s (fun u => v u + s) t = FacilityReallocation.prevPos 0 v t + s
+@FacilityReallocation.prevPos_succ : ∀ {T : ℕ} (s : ℝ) (v : Fin T → ℝ) (k : ℕ) (hk : k + 1 < T),
+  FacilityReallocation.prevPos s v ⟨k + 1, hk⟩ = v ⟨k, ⋯⟩
+@FacilityReallocation.prevPos_zero : ∀ {T : ℕ} (s : ℝ) (v : Fin T → ℝ) (t : Fin T),
+  ↑t = 0 → FacilityReallocation.prevPos s v t = s
+@FacilityReallocation.shiftMech_isStrategyProof : ∀ {n T : ℕ} (s : ℝ) {M : FacilityReallocation.OnlineMechanism n T},
+  FacilityReallocation.IsStrategyProof M → FacilityReallocation.IsStrategyProof (FacilityReallocation.shiftMech s M)
+@FacilityReallocation.single_agent_future_bound : ∀ {k L T : ℕ} (hT : L + 1 = T)
+  {M : FacilityReallocation.OnlineMechanism (2 * k) T},
+  FacilityReallocation.IsStrategyProof M →
+    ∀ (x : Fin (2 * k) → Fin T → ℝ) (m : ℕ) (hm : m < L) (b : ℝ) (r : ℕ) (hr : r < k),
+      (∀ (u : Fin T), m < ↑u → ↑u < L → x ⟨r, ⋯⟩ u = 0) →
+        ∑ u with m < ↑u ∧ ↑u < L, |M.eval (FacilityReallocation.partialStageReplace x ⟨m, ⋯⟩ b (r + 1)) u| -
+            ∑ u with m < ↑u ∧ ↑u < L, |M.eval (FacilityReallocation.partialStageReplace x ⟨m, ⋯⟩ b r) u| ≤
+          |M.eval (FacilityReallocation.partialStageReplace x ⟨m, ⋯⟩ b r) ⟨m, ⋯⟩ -
+              M.eval (FacilityReallocation.partialStageReplace x ⟨m, ⋯⟩ b (r + 1)) ⟨m, ⋯⟩|
+@FacilityReallocation.socialCost_le_of_compRatio_le : ∀ {n T : ℕ} {s R : ℝ}
+  {M : FacilityReallocation.OnlineMechanism n T},
+  FacilityReallocation.compRatio s M ≤ ENNReal.ofReal R →
+    0 ≤ R →
+      ∀ (x : Fin n → Fin T → ℝ),
+        0 < FacilityReallocation.optCost s x →
+          ∀ (v : Fin T → ℝ), FacilityReallocation.socialCost s x (M.eval x) ≤ R * FacilityReallocation.socialCost s x v
+@FacilityReallocation.socialCost_nonneg : ∀ {n T : ℕ} (s : ℝ) (x : Fin n → Fin T → ℝ) (v : Fin T → ℝ),
+  0 ≤ FacilityReallocation.socialCost s x v
+@FacilityReallocation.socialCost_shift : ∀ {n T : ℕ} (s : ℝ) (x : Fin n → Fin T → ℝ) (v : Fin T → ℝ),
+  (FacilityReallocation.socialCost s (fun i u => x i u + s) fun u => v u + s) = FacilityReallocation.socialCost 0 x v
+@FacilityReallocation.stage_strategyProof : ∀ {n T : ℕ} {M : FacilityReallocation.OnlineMechanism n T},
+  FacilityReallocation.IsStrategyProof M →
+    ∀ (x : Fin n → Fin T → ℝ) (i : Fin n) (t : Fin T) (b : ℝ),
+      |x i t - M.eval x t| ≤ |x i t - M.eval (Function.update x i (Function.update (x i) t b)) t|
+@FacilityReallocation.sum_bernWeight : ∀ {L : ℕ} (p : ℝ), ∑ ω, FacilityReallocation.bernWeight p ω = 1
+FacilityReallocation.sum_fin_telescope : ∀ (n : ℕ) (G : ℕ → ℝ), ∑ t, (G (↑t + 1) - G ↑t) = G n - G 0
+@FacilityReallocation.uncompromising_finset : ∀ {n T : ℕ} {M : FacilityReallocation.OnlineMechanism n T},
+  FacilityReallocation.IsStrategyProof M →
+    ∀ (x : Fin n → Fin T → ℝ) (t : Fin T) (S : Finset (Fin n)),
+      M.eval (fun j u => if j ∈ S ∧ u = t then M.eval x t else x j u) t = M.eval x t
+@FacilityReallocation.uncompromising_single : ∀ {n T : ℕ} {M : FacilityReallocation.OnlineMechanism n T},
+  FacilityReallocation.IsStrategyProof M →
+    ∀ (x : Fin n → Fin T → ℝ) (i : Fin n) (t : Fin T),
+      M.eval (Function.update x i (Function.update (x i) t (M.eval x t))) t = M.eval x t
+@FacilityReallocation.update_stage_self : ∀ {n T : ℕ} (x : Fin n → Fin T → ℝ) (i : Fin n) (t : Fin T),
+  Function.update x i (Function.update (x i) t (x i t)) = x
+@FacilityReallocation.update_stage_update_stage : ∀ {n T : ℕ} (x : Fin n → Fin T → ℝ) (i : Fin n) (t : Fin T) (a b : ℝ),
+  Function.update (Function.update x i (Function.update (x i) t a)) i
+      (Function.update (Function.update x i (Function.update (x i) t a) i) t b) =
+    Function.update x i (Function.update (x i) t b)
+'FacilityReallocation.abs_report_sub_start_le_socialCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.abs_sub_start_le_socialCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.bernWeight_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.bernWeight_update_true_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.bern_marginal_coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.branchD_congr_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.branchProfile_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.branchY_test_eq_branchZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.branchZ_congr_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.branch_comparator_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.branch_ratio_inequalities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.branch_service_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.card_ge_lowerMedian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.card_gt_lowerMedian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.card_le_lowerMedian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.card_lt_lowerMedian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.compRatio_le_of_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.compRatio_shiftMech' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.continuous_prevPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.continuous_socialCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.even_finite_horizon_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.even_tree_algebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.exists_real_bound_of_compRatio_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.exists_superset_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.familyCompRatio_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.key_inequality_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.lowerMedianMech_isStrategyProof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.lowerMedian_attains_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.lowerMedian_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.lowerMedian_service_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.lowerMedian_single_strategyProof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.lowerMedian_socialCost_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.monotone_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.movement_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.movement_prefix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.odd_competitive_ratio_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.one_le_compRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.optCost_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.optCost_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.optCost_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.optCost_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.optCost_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.optCost_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.optRatio_eq_ceil_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.optRatio_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.optRatio_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.optimal_competitive_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.prefixProfile_congr_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.prefixProfile_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.prefixProfile_lt_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.prefixProfile_stage_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.prefix_stays_at_start_of_strict_improvement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FacilityReallocation.prefix_strategyProof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.prefix_zero_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.prevPos_diff_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.prevPos_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.prevPos_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.prevPos_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.shiftMech_isStrategyProof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.single_agent_future_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.socialCost_le_of_compRatio_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.socialCost_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.socialCost_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.stage_strategyProof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.sum_bernWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.sum_fin_telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.uncompromising_finset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.uncompromising_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.update_stage_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacilityReallocation.update_stage_update_stage' depends on axioms: [propext, Classical.choice, Quot.sound]

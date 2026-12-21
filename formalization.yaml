@@ -1,0 +1,186 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Optimal Competitive Ratios for Deterministic Strategy-Proof Facility Reallocation on the Line"
+  description: "Unconditional pure-kernel Lean 4 formalization proving 1 main theorem (C6) and 5 supporting propositions (C1-C5; 6/6 compared declarations) for De Keijzer and Wojtczak's conjecture (arXiv:2103.12894v1, Section 7). Among deterministic online individually strategy-proof mechanisms without transfers on the real line for n >= 1 agents, under the purely multiplicative worst-case competitive ratio over positive-optimum inputs across all horizons T >= 1 and real starts s, the optimal ratio is R_n = (n + 3)/(n + 1) for odd n and (n + 4)/n for even n, attained by the stagewise lower-median rule (C2, C6). C1 proves offline cost attainment, C3 proves strict improvement below R_n forces staying at the start on prefixes with at most ceil(n/2) deviations per stage, C4 proves the tight R_n lower bound for odd n at every T >= 2, and C5 proves R_{2k} <= rho_{2k,T,s}(M) + 8/(k sqrt(T-1)) for even n = 2k and T >= 2 via an adaptive test/reset tree and finite Bernoulli averaging. Companion page: https://mathdiscoveries.org/results/arxiv-2103-12894-facility-reallocation-on-the-li-disprove"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["cs.GT", "cs.DS"]
+  msc2020: ["91A80", "68W27", "90B80"]
+
+sources:
+  - title: "Optimal competitive ratios for deterministic strategy-proof facility reallocation on the line"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/arxiv-2103-12894-facility-reallocation-on-the-li-disprove"
+    type: paper
+    location: "https://mathdiscoveries.org/results/arxiv-2103-12894-facility-reallocation-on-the-li-disprove"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "Companion research destination formalizing 1 main theorem (C6) and 5 supporting propositions (C1-C5; 6/6 compared declarations) resolving De Keijzer and Wojtczak's conjecture. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "Facility Reallocation on the Line"
+    authors:
+      - "Bart de Keijzer"
+      - "Dominik Wojtczak"
+    id: "https://arxiv.org/abs/2103.12894"
+    type: paper
+    location: "arXiv:2103.12894v1 (Section 2, Section 5, Theorem 4, Section 7 p. 25); Algorithmica 84 (2022), doi:10.1007/s00453-022-00993-1 (preliminary IJCAI 2018)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Primary open-access target preprint read directly: poses the competitive-ratio optimality conjecture proved by C1-C6 and introduces the lower-median mechanism of Theorem 4."
+  - title: "Facility Reallocation on the Line (Algorithmica)"
+    authors:
+      - "Bart de Keijzer"
+      - "Dominik Wojtczak"
+    id: "https://doi.org/10.1007/s00453-022-00993-1"
+    type: paper
+    location: "Algorithmica 84 (2022)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Published journal record corresponding to arXiv:2103.12894v1 (paywalled PDF not read directly; metadata verified)."
+  - title: "Reallocating Multiple Facilities on the Line"
+    authors:
+      - "Dimitris Fotakis"
+      - "Loukas Kavouras"
+      - "Panagiotis Kostopanagiotis"
+      - "Philip Lazos"
+      - "Stratis Skoulakis"
+      - "Nikolas Zarifis"
+    id: "https://arxiv.org/abs/1905.12379"
+    type: paper
+    location: "arXiv:1905.12379v1; Theoretical Computer Science (2021)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Related prior work on offline LP-based optimization and non-strategic online multi-facility reallocation (metadata and abstract checked; full text not read)."
+  - title: "Mechanism design for facility location problems: a survey"
+    authors:
+      - "Hau Chan"
+      - "Aris Filos-Ratsikas"
+      - "Bo Li"
+      - "Minming Li"
+      - "Chenhao Wang"
+    id: "https://arxiv.org/abs/2106.03457"
+    type: paper
+    location: "arXiv:2106.03457; IJCAI (2021)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Related survey of strategy-proof facility location citing De Keijzer and Wojtczak (metadata and abstract checked; full text not read)."
+  - title: "Multi-stage facility location problems with transient agents"
+    authors:
+      - "Xuezhen Wang"
+      - "Vincent Chau"
+      - "Hau Chan"
+      - "Ken C.K. Fong"
+      - "Minming Li"
+    id: "https://doi.org/10.1609/aaai.v37i5.25725"
+    type: paper
+    location: "Proc. AAAI 37(5) (2023), 5850-5857"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Related multi-stage facility location variant with transient agents and arrival/departure windows (metadata and abstract checked; full text not read)."
+  - title: "Randomized Strategyproof Mechanisms for Multi-Stage Facility Location Problem with Capacity Constraints"
+    authors:
+      - "Chi Kit Ken Fong"
+      - "Xingchen Sha"
+      - "Hau Chan"
+      - "Vincent Chau"
+      - "Wai-Lun Lo"
+    id: "https://doi.org/10.1007/978-981-97-7752-5_17"
+    type: paper
+    location: "IJTCS-FAW (2024), doi:10.1007/978-981-97-7752-5_17"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Related study of randomized capacitated multi-stage strategy-proof mechanisms (metadata and abstract checked; full text not read)."
+  - title: "Competitive Online Clustering with Movement Cost"
+    authors:
+      - "Christian Coester"
+      - "Yichen Huang"
+      - "Michael Mitzenmacher"
+    id: "https://arxiv.org/abs/2610.22824"
+    type: paper
+    location: "arXiv:2610.22824v1 (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Related generalization of non-strategic online facility reallocation to k-clustering with movement cost (metadata and abstract checked; full text not read)."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Unconditionally proved in Lean 4 + Mathlib with standard axioms only (zero
+    sorry in Solution.lean and the FacilityReallocation library, zero
+    native_decide; Challenge.lean intentionally holds 6 Palomar Comparator sorry
+    placeholders). Coverage by this package's Palomar comparison: all 6 compared
+    declarations (1 main theorem and 5 supporting propositions) in Challenge.lean are proved in Solution.lean and backed by
+    FacilityReallocation/*.lean and FacilityReallocation/Verify.lean across all
+    explicitly listed #print axioms queries, with zero external hypotheses.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine and cloud build VM"
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the repository; automated AI systems carried out mathematical discovery and Lean 4 specification/proof formalization. Independent Palomar Comparator verification of Solution.lean against Challenge.lean will take place as a future step in the Palomar submission pipeline after submission."
+    - method: agent
+      models: []
+      framework: "AI systems (statement-fidelity audit)"
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud API"
+      prompting_notes: "Automated statement-fidelity review mapped the 6 formal Lean 4 theorem statements and all 10 project-local definitions in Challenge.lean against their informal claims, paired with definition tests and the C3 non-vacuity witness in FacilityReallocation/Sanity.lean."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None on the 6 compared declarations (1 main theorem and 5 supporting propositions, C1-C6); zero external hypotheses."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI systems (automated statement-fidelity assessment)"
+  notes: >-
+    Exposes 6 compared declaration specifications (1 main theorem and 5 supporting
+    propositions) in Challenge.lean (which
+    intentionally holds Palomar Comparator sorry placeholders) proved
+    unconditionally in Solution.lean and the audited FacilityReallocation
+    library modules listed in FacilityReallocation/Verify.lean (zero sorry in
+    Solution.lean and the audited library, zero native_decide, standard axioms
+    only); comparator.json restricts all 6 compared theorems to the standard
+    axioms. An automated statement-fidelity assessment mapped all 6 formal Lean
+    theorem statements and 10 project-local definitions against their informal
+    mathematical statements, backed by FacilityReallocation/Sanity.lean. No
+    human mathematician has yet refereed the proof.
+
+alignment:
+  namespace: "FacilityReallocation"
+  theorems:
+    - name: "optCost_attained"
+      informal: "For every n, T, start s in R, and report matrix x, the offline social-cost infimum OPT(x) is attained by some path v in R^T."
+    - name: "lowerMedian_attains_ratio"
+      informal: "For every n >= 1, T >= 1, and start s in R, the stagewise lower-median mechanism is individually strategy-proof, has competitive ratio rho_{n,T,s} <= R_n, and incurs zero cost on zero-optimum inputs."
+    - name: "prefix_stays_at_start_of_strict_improvement"
+      informal: "For every n >= 1, T >= 2, start s in R, and deterministic online strategy-proof mechanism M with rho_{n,T,s}(M) < R_n, on any prefix of length m < T with at most ceil(n/2) reports different from s at each stage, every output through stage m equals s."
+    - name: "odd_competitive_ratio_lower_bound"
+      informal: "For every odd n >= 1, T >= 2, start s in R, and deterministic online strategy-proof mechanism M, rho_{n,T,s}(M) >= R_n = (n + 3)/(n + 1)."
+    - name: "even_finite_horizon_lower_bound"
+      informal: "For every even n = 2k (k >= 1), T >= 2, start s in R, and deterministic online strategy-proof mechanism M, R_{2k} <= rho_{2k,T,s}(M) + 8/(k sqrt(T - 1))."
+    - name: "optimal_competitive_ratio"
+      informal: "For every n >= 1, over all families of deterministic online individually strategy-proof mechanisms M(T, s), lowerMedianMech is strategy-proof, has zero cost on zero-optimum inputs, and attains the exact minimum worst-case competitive ratio R_n."
+
+acknowledgements: "Built on Lean 4 and Mathlib."

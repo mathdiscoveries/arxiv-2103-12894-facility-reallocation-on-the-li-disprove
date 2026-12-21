@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "FacilityReallocation.optCost_attained",
+    "FacilityReallocation.lowerMedian_attains_ratio",
+    "FacilityReallocation.prefix_stays_at_start_of_strict_improvement",
+    "FacilityReallocation.odd_competitive_ratio_lower_bound",
+    "FacilityReallocation.even_finite_horizon_lower_bound",
+    "FacilityReallocation.optimal_competitive_ratio"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

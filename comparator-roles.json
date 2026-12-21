@@ -1,0 +1,16 @@
+{
+  "schema": "comparator-roles/1",
+  "comparator": "comparator.json",
+  "roles_doc": {
+    "core": "principal theorem proving the exact optimal competitive ratio R_n for deterministic online individually strategy-proof facility reallocation",
+    "supporting": "supporting proposition establishing offline attainment, lower-median upper bound, prefix freezing, odd-agent lower bound, or even-agent finite-horizon lower bound"
+  },
+  "roles": {
+    "FacilityReallocation.optCost_attained": "supporting",
+    "FacilityReallocation.lowerMedian_attains_ratio": "supporting",
+    "FacilityReallocation.prefix_stays_at_start_of_strict_improvement": "supporting",
+    "FacilityReallocation.odd_competitive_ratio_lower_bound": "supporting",
+    "FacilityReallocation.even_finite_horizon_lower_bound": "supporting",
+    "FacilityReallocation.optimal_competitive_ratio": "core"
+  }
+}

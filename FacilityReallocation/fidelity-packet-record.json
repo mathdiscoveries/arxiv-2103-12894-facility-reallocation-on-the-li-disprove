@@ -1,0 +1,118 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "ec1956e0e087b88fbe6bbd6f596ad8a2008d22bb432fc3c31ea830407e99fd20",
+    "lake-manifest.json": "43162fcef62a7174f1f393f4662c51db84cd79e5c3216926381d35a49517d6f4",
+    "lakefile.toml": "cce2ee683ab48af2b38fcc70234cb01b27d1bc833fa6f8d1d3c03414f86fa441",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "0efe18c688952c4b4a005fb6bb8ebe1d9768777b3f9bcdbe934a162a443ebb52",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "FacilityReallocation.compRatio",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "FacilityReallocation.compRatio",
+        "details": [
+          "iSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "FacilityReallocation.even_finite_horizon_lower_bound",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "FacilityReallocation.even_finite_horizon_lower_bound",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "FacilityReallocation.familyCompRatio",
+        "details": [
+          "iSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "FacilityReallocation.lowerMedian",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "FacilityReallocation.lowerMedian",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "FacilityReallocation.optCost",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "FacilityReallocation.optRatio",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "FacilityReallocation.prefix_stays_at_start_of_strict_improvement",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "FacilityReallocation.prevPos",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      }
+    ],
+    "nonvacuity": {
+      "FacilityReallocation.even_finite_horizon_lower_bound": "∃ (k : ℕ) (T : ℕ) (_ : 0 < k) (_ : 2 ≤ T) (s : ℝ) (M : FacilityReallocation.OnlineMechanism (2 * k) T) (_ : FacilityReallocation.IsStrategyProof M), True",
+      "FacilityReallocation.lowerMedian_attains_ratio": "∃ (n : ℕ) (T : ℕ) (_ : 0 < n) (_ : 0 < T) (s : ℝ), True",
+      "FacilityReallocation.odd_competitive_ratio_lower_bound": "∃ (n : ℕ) (T : ℕ) (_ : Odd n) (_ : 2 ≤ T) (s : ℝ) (M : FacilityReallocation.OnlineMechanism n T) (_ : FacilityReallocation.IsStrategyProof M), True",
+      "FacilityReallocation.optCost_attained": "∃ (n : ℕ) (T : ℕ) (s : ℝ) (x : Fin n → Fin T → ℝ), True",
+      "FacilityReallocation.optimal_competitive_ratio": "∃ (n : ℕ) (_ : 0 < n), True",
+      "FacilityReallocation.prefix_stays_at_start_of_strict_improvement": "∃ (n : ℕ) (T : ℕ) (_ : 0 < n) (_ : 2 ≤ T) (s : ℝ) (M : FacilityReallocation.OnlineMechanism n T) (_ : FacilityReallocation.IsStrategyProof M) (_ : FacilityReallocation.compRatio s M < ENNReal.ofReal (FacilityReallocation.optRatio n)) (m : ℕ) (_ : m < T) (x : Fin n → Fin T → ℝ) (_ : ∀ (u : Fin T), ↑u < m → {i : Fin n | x i u ≠ s}.card ≤ (n + 1) / 2) (u : Fin T) (_ : ↑u < m), True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "FacilityReallocation.even_finite_horizon_lower_bound": "5c0b2193619e0f09b8bc5253a5cae3e5163ecad619df8fc5dcd59d946e3239d6",
+      "FacilityReallocation.lowerMedian_attains_ratio": "e94a921b7710c6e75813c5821b0b1985a5de7b45e40089a423db114f272e8598",
+      "FacilityReallocation.odd_competitive_ratio_lower_bound": "270b1d86dc36a2414379e94e0090418a3dccf2657d68e327cadd3d3c950ee6fd",
+      "FacilityReallocation.optCost_attained": "4198b9b1f989aaa8b5b1d9bef7d748cd004ea08d0ced0126e74174d6e6eb6364",
+      "FacilityReallocation.optimal_competitive_ratio": "4b99014d5ad90d54cc020dc22054257e12431f90a43f81c841b95ea4b47e62ca",
+      "FacilityReallocation.prefix_stays_at_start_of_strict_improvement": "bd173796f05fdd9a801e01aff8956351672f631dd808cd142c116592cd4b9eb4"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "FacilityReallocation"
+}

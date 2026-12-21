@@ -1,0 +1,157 @@
+/-
+Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tyler B. Hughes
+-/
+module
+
+import FacilityReallocation
+
+/-!
+# Verification Audit for `FacilityReallocation`
+
+Type-checks and prints the axiom dependencies of all 70 public theorems and lemmas
+exported by `FacilityReallocation` (including all six compared theorems `C1`–`C6`).
+-/
+
+#check @FacilityReallocation.abs_report_sub_start_le_socialCost
+#check @FacilityReallocation.abs_sub_start_le_socialCost
+#check @FacilityReallocation.bernWeight_nonneg
+#check @FacilityReallocation.bernWeight_update_true_false
+#check @FacilityReallocation.bern_marginal_coord
+#check @FacilityReallocation.branchD_congr_of_lt
+#check @FacilityReallocation.branchProfile_last
+#check @FacilityReallocation.branchY_test_eq_branchZ
+#check @FacilityReallocation.branchZ_congr_of_lt
+#check @FacilityReallocation.branch_comparator_cost
+#check @FacilityReallocation.branch_ratio_inequalities
+#check @FacilityReallocation.branch_service_cost
+#check @FacilityReallocation.card_ge_lowerMedian
+#check @FacilityReallocation.card_gt_lowerMedian
+#check @FacilityReallocation.card_le_lowerMedian
+#check @FacilityReallocation.card_lt_lowerMedian
+#check @FacilityReallocation.compRatio_le_of_bound
+#check @FacilityReallocation.compRatio_shiftMech
+#check @FacilityReallocation.continuous_prevPos
+#check @FacilityReallocation.continuous_socialCost
+#check @FacilityReallocation.even_finite_horizon_lower_bound
+#check @FacilityReallocation.even_tree_algebra
+#check @FacilityReallocation.exists_real_bound_of_compRatio_lt
+#check @FacilityReallocation.exists_superset_card
+#check @FacilityReallocation.familyCompRatio_lower_bound
+#check @FacilityReallocation.key_inequality_branch
+#check @FacilityReallocation.lowerMedianMech_isStrategyProof
+#check @FacilityReallocation.lowerMedian_attains_ratio
+#check @FacilityReallocation.lowerMedian_const
+#check @FacilityReallocation.lowerMedian_service_bounds
+#check @FacilityReallocation.lowerMedian_single_strategyProof
+#check @FacilityReallocation.lowerMedian_socialCost_le
+#check @FacilityReallocation.monotone_single
+#check @FacilityReallocation.movement_lower_bound
+#check @FacilityReallocation.movement_prefix_bound
+#check @FacilityReallocation.odd_competitive_ratio_lower_bound
+#check @FacilityReallocation.one_le_compRatio
+#check @FacilityReallocation.optCost_attained
+#check @FacilityReallocation.optCost_eq_zero_iff
+#check @FacilityReallocation.optCost_le
+#check @FacilityReallocation.optCost_nonneg
+#check @FacilityReallocation.optCost_pos_iff
+#check @FacilityReallocation.optCost_shift
+#check @FacilityReallocation.optRatio_eq_ceil_formula
+#check @FacilityReallocation.optRatio_ge_one
+#check @FacilityReallocation.optRatio_pos
+#check @FacilityReallocation.optimal_competitive_ratio
+#check @FacilityReallocation.prefixProfile_congr_of_lt
+#check @FacilityReallocation.prefixProfile_ge
+#check @FacilityReallocation.prefixProfile_lt_eq
+#check @FacilityReallocation.prefixProfile_stage_eq
+#check @FacilityReallocation.prefix_stays_at_start_of_strict_improvement
+#check @FacilityReallocation.prefix_strategyProof
+#check @FacilityReallocation.prefix_zero_at_zero
+#check @FacilityReallocation.prevPos_diff_sum_le
+#check @FacilityReallocation.prevPos_shift
+#check @FacilityReallocation.prevPos_succ
+#check @FacilityReallocation.prevPos_zero
+#check @FacilityReallocation.shiftMech_isStrategyProof
+#check @FacilityReallocation.single_agent_future_bound
+#check @FacilityReallocation.socialCost_le_of_compRatio_le
+#check @FacilityReallocation.socialCost_nonneg
+#check @FacilityReallocation.socialCost_shift
+#check @FacilityReallocation.stage_strategyProof
+#check @FacilityReallocation.sum_bernWeight
+#check @FacilityReallocation.sum_fin_telescope
+#check @FacilityReallocation.uncompromising_finset
+#check @FacilityReallocation.uncompromising_single
+#check @FacilityReallocation.update_stage_self
+#check @FacilityReallocation.update_stage_update_stage
+
+#print axioms FacilityReallocation.abs_report_sub_start_le_socialCost
+#print axioms FacilityReallocation.abs_sub_start_le_socialCost
+#print axioms FacilityReallocation.bernWeight_nonneg
+#print axioms FacilityReallocation.bernWeight_update_true_false
+#print axioms FacilityReallocation.bern_marginal_coord
+#print axioms FacilityReallocation.branchD_congr_of_lt
+#print axioms FacilityReallocation.branchProfile_last
+#print axioms FacilityReallocation.branchY_test_eq_branchZ
+#print axioms FacilityReallocation.branchZ_congr_of_lt
+#print axioms FacilityReallocation.branch_comparator_cost
+#print axioms FacilityReallocation.branch_ratio_inequalities
+#print axioms FacilityReallocation.branch_service_cost
+#print axioms FacilityReallocation.card_ge_lowerMedian
+#print axioms FacilityReallocation.card_gt_lowerMedian
+#print axioms FacilityReallocation.card_le_lowerMedian
+#print axioms FacilityReallocation.card_lt_lowerMedian
+#print axioms FacilityReallocation.compRatio_le_of_bound
+#print axioms FacilityReallocation.compRatio_shiftMech
+#print axioms FacilityReallocation.continuous_prevPos
+#print axioms FacilityReallocation.continuous_socialCost
+#print axioms FacilityReallocation.even_finite_horizon_lower_bound
+#print axioms FacilityReallocation.even_tree_algebra
+#print axioms FacilityReallocation.exists_real_bound_of_compRatio_lt
+#print axioms FacilityReallocation.exists_superset_card
+#print axioms FacilityReallocation.familyCompRatio_lower_bound
+#print axioms FacilityReallocation.key_inequality_branch
+#print axioms FacilityReallocation.lowerMedianMech_isStrategyProof
+#print axioms FacilityReallocation.lowerMedian_attains_ratio
+#print axioms FacilityReallocation.lowerMedian_const
+#print axioms FacilityReallocation.lowerMedian_service_bounds
+#print axioms FacilityReallocation.lowerMedian_single_strategyProof
+#print axioms FacilityReallocation.lowerMedian_socialCost_le
+#print axioms FacilityReallocation.monotone_single
+#print axioms FacilityReallocation.movement_lower_bound
+#print axioms FacilityReallocation.movement_prefix_bound
+#print axioms FacilityReallocation.odd_competitive_ratio_lower_bound
+#print axioms FacilityReallocation.one_le_compRatio
+#print axioms FacilityReallocation.optCost_attained
+#print axioms FacilityReallocation.optCost_eq_zero_iff
+#print axioms FacilityReallocation.optCost_le
+#print axioms FacilityReallocation.optCost_nonneg
+#print axioms FacilityReallocation.optCost_pos_iff
+#print axioms FacilityReallocation.optCost_shift
+#print axioms FacilityReallocation.optRatio_eq_ceil_formula
+#print axioms FacilityReallocation.optRatio_ge_one
+#print axioms FacilityReallocation.optRatio_pos
+#print axioms FacilityReallocation.optimal_competitive_ratio
+#print axioms FacilityReallocation.prefixProfile_congr_of_lt
+#print axioms FacilityReallocation.prefixProfile_ge
+#print axioms FacilityReallocation.prefixProfile_lt_eq
+#print axioms FacilityReallocation.prefixProfile_stage_eq
+#print axioms FacilityReallocation.prefix_stays_at_start_of_strict_improvement
+#print axioms FacilityReallocation.prefix_strategyProof
+#print axioms FacilityReallocation.prefix_zero_at_zero
+#print axioms FacilityReallocation.prevPos_diff_sum_le
+#print axioms FacilityReallocation.prevPos_shift
+#print axioms FacilityReallocation.prevPos_succ
+#print axioms FacilityReallocation.prevPos_zero
+#print axioms FacilityReallocation.shiftMech_isStrategyProof
+#print axioms FacilityReallocation.single_agent_future_bound
+#print axioms FacilityReallocation.socialCost_le_of_compRatio_le
+#print axioms FacilityReallocation.socialCost_nonneg
+#print axioms FacilityReallocation.socialCost_shift
+#print axioms FacilityReallocation.stage_strategyProof
+#print axioms FacilityReallocation.sum_bernWeight
+#print axioms FacilityReallocation.sum_fin_telescope
+#print axioms FacilityReallocation.uncompromising_finset
+#print axioms FacilityReallocation.uncompromising_single
+#print axioms FacilityReallocation.update_stage_self
+#print axioms FacilityReallocation.update_stage_update_stage

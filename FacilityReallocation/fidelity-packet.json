@@ -1,0 +1,252 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "FacilityReallocation.IsStrategyProof",
+      "type": "{n T : ℕ} → FacilityReallocation.OnlineMechanism n T → Prop",
+      "value": "fun {n T : ℕ} (M : FacilityReallocation.OnlineMechanism n T) =>\n  ∀ (x : Fin n → Fin T → ℝ) (i : Fin n) (u : Fin T → ℝ),\n    ∑ t : Fin T, |x i t - M.eval x t| ≤ ∑ t : Fin T, |x i t - M.eval (Function.update x i u) t|"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "eval",
+              "type": "(Fin n → Fin T → ℝ) → Fin T → ℝ"
+            },
+            {
+              "binder": "explicit",
+              "name": "causal",
+              "type": "∀ (x x' : Fin n → Fin T → ℝ) (t : Fin T), (∀ (i : Fin n), ∀ u ≤ t, x i u = x' i u) → eval x t = eval x' t"
+            }
+          ],
+          "name": "FacilityReallocation.OnlineMechanism.mk",
+          "type": "{n T : ℕ} →\n  (eval : (Fin n → Fin T → ℝ) → Fin T → ℝ) →\n    (∀ (x x' : Fin n → Fin T → ℝ) (t : Fin T), (∀ (i : Fin n), ∀ u ≤ t, x i u = x' i u) → eval x t = eval x' t) →\n      FacilityReallocation.OnlineMechanism n T"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "eval",
+          "projection": "FacilityReallocation.OnlineMechanism.eval",
+          "type": "(Fin n → Fin T → ℝ) → Fin T → ℝ"
+        },
+        {
+          "binder": "explicit",
+          "name": "causal",
+          "projection": "FacilityReallocation.OnlineMechanism.causal",
+          "type": "∀ (x x' : Fin n → Fin T → ℝ) (t : Fin T), (∀ (i : Fin n), ∀ u ≤ t, x i u = x' i u) → eval x t = eval x' t"
+        }
+      ],
+      "kind": "structure",
+      "name": "FacilityReallocation.OnlineMechanism",
+      "type": "ℕ → ℕ → Type"
+    },
+    {
+      "kind": "def",
+      "name": "FacilityReallocation.compRatio",
+      "type": "{n T : ℕ} → ℝ → FacilityReallocation.OnlineMechanism n T → ENNReal",
+      "value": "fun {n T : ℕ} (s : ℝ) (M : FacilityReallocation.OnlineMechanism n T) =>\n  ⨆ (x : Fin n → Fin T → ℝ),\n    ⨆ (_ : 0 < FacilityReallocation.optCost s x),\n      ENNReal.ofReal (FacilityReallocation.socialCost s x (M.eval x) / FacilityReallocation.optCost s x)"
+    },
+    {
+      "kind": "def",
+      "name": "FacilityReallocation.familyCompRatio",
+      "type": "{n : ℕ} → ((T : ℕ) → 0 < T → ℝ → FacilityReallocation.OnlineMechanism n T) → ENNReal",
+      "value": "fun {n : ℕ} (M : (T : ℕ) → 0 < T → ℝ → FacilityReallocation.OnlineMechanism n T) =>\n  ⨆ (T : ℕ), ⨆ (hT : 0 < T), ⨆ (s : ℝ), FacilityReallocation.compRatio s (M T hT s)"
+    },
+    {
+      "equations": [
+        {
+          "name": "FacilityReallocation.lowerMedian.eq_1",
+          "statement": "∀ {n : ℕ} (hn : 0 < n) (a : Fin n → ℝ), FacilityReallocation.lowerMedian hn a = a ((Tuple.sort a : Fin n → Fin n) ⟨(n - 1) / 2, ⋯⟩)"
+        }
+      ],
+      "kind": "def",
+      "name": "FacilityReallocation.lowerMedian",
+      "type": "{n : ℕ} → 0 < n → (Fin n → ℝ) → ℝ",
+      "value": "fun {n : ℕ} (hn : 0 < n) (a : Fin n → ℝ) => a ((Tuple.sort a) ⟨(n - 1) / 2, ⋯⟩)",
+      "value_typed": "fun {n : ℕ} (hn : 0 < n) (a : Fin n → ℝ) => a ((Tuple.sort a : Fin n → Fin n) ⟨(n - 1) / 2, ⋯⟩)"
+    },
+    {
+      "equations": [
+        {
+          "name": "FacilityReallocation.lowerMedianMech.eq_1",
+          "statement": "∀ (n : ℕ) (hn : 0 < n) (T : ℕ), FacilityReallocation.lowerMedianMech n hn T = { eval := fun (x : Fin n → Fin T → ℝ) (t : Fin T) => FacilityReallocation.lowerMedian hn fun (i : Fin n) => x i t, causal := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "FacilityReallocation.lowerMedianMech",
+      "type": "(n : ℕ) → 0 < n → (T : ℕ) → FacilityReallocation.OnlineMechanism n T",
+      "value": "fun (n : ℕ) (hn : 0 < n) (T : ℕ) =>\n  { eval := fun (x : Fin n → Fin T → ℝ) (t : Fin T) => FacilityReallocation.lowerMedian hn fun (i : Fin n) => x i t,\n    causal := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "FacilityReallocation.optCost",
+      "type": "{n T : ℕ} → ℝ → (Fin n → Fin T → ℝ) → ℝ",
+      "value": "fun {n T : ℕ} (s : ℝ) (x : Fin n → Fin T → ℝ) => sInf (Set.range (FacilityReallocation.socialCost s x))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℝ"
+          ],
+          "name": "FacilityReallocation.optRatio.eq_1",
+          "statement": "∀ (n : ℕ), FacilityReallocation.optRatio n = if Odd n then ((↑n : ℝ) + 3) / ((↑n : ℝ) + 1) else ((↑n : ℝ) + 4) / (↑n : ℝ)"
+        }
+      ],
+      "kind": "def",
+      "name": "FacilityReallocation.optRatio",
+      "type": "ℕ → ℝ",
+      "value": "fun (n : ℕ) => if Odd n then (↑n + 3) / (↑n + 1) else (↑n + 4) / ↑n",
+      "value_typed": "fun (n : ℕ) => if Odd n then ((↑n : ℝ) + 3) / ((↑n : ℝ) + 1) else ((↑n : ℝ) + 4) / (↑n : ℝ)"
+    },
+    {
+      "equations": [
+        {
+          "name": "FacilityReallocation.prevPos.eq_1",
+          "statement": "∀ {T : ℕ} (s : ℝ) (v : Fin T → ℝ) (t : Fin T), FacilityReallocation.prevPos s v t = if (↑t : ℕ) = 0 then s else v ⟨(↑t : ℕ) - 1, ⋯⟩"
+        }
+      ],
+      "kind": "def",
+      "name": "FacilityReallocation.prevPos",
+      "type": "{T : ℕ} → ℝ → (Fin T → ℝ) → Fin T → ℝ",
+      "value": "fun {T : ℕ} (s : ℝ) (v : Fin T → ℝ) (t : Fin T) => if ↑t = 0 then s else v ⟨↑t - 1, ⋯⟩",
+      "value_typed": "fun {T : ℕ} (s : ℝ) (v : Fin T → ℝ) (t : Fin T) => if (↑t : ℕ) = 0 then s else v ⟨(↑t : ℕ) - 1, ⋯⟩"
+    },
+    {
+      "kind": "def",
+      "name": "FacilityReallocation.socialCost",
+      "type": "{n T : ℕ} → ℝ → (Fin n → Fin T → ℝ) → (Fin T → ℝ) → ℝ",
+      "value": "fun {n T : ℕ} (s : ℝ) (x : Fin n → Fin T → ℝ) (v : Fin T → ℝ) =>\n  ∑ t : Fin T, (|v t - FacilityReallocation.prevPos s v t| + ∑ i : Fin n, |v t - x i t|)"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "FacilityReallocation.compRatio",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FacilityReallocation.compRatio",
+      "details": [
+        "iSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "FacilityReallocation.even_finite_horizon_lower_bound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FacilityReallocation.even_finite_horizon_lower_bound",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "FacilityReallocation.familyCompRatio",
+      "details": [
+        "iSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "FacilityReallocation.lowerMedian",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FacilityReallocation.lowerMedian",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "FacilityReallocation.optCost",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "FacilityReallocation.optRatio",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FacilityReallocation.prefix_stays_at_start_of_strict_improvement",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FacilityReallocation.prevPos",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "FacilityReallocation.even_finite_horizon_lower_bound",
+      "statement": "∀ {k T : ℕ}, 0 < k → 2 ≤ T → ∀ (s : ℝ) (M : FacilityReallocation.OnlineMechanism (2 * k) T), FacilityReallocation.IsStrategyProof M → ENNReal.ofReal (FacilityReallocation.optRatio (2 * k)) ≤ FacilityReallocation.compRatio s M + ENNReal.ofReal (8 / (↑k * √(↑T - 1)))",
+      "statement_sha256": "5c0b2193619e0f09b8bc5253a5cae3e5163ecad619df8fc5dcd59d946e3239d6",
+      "statement_typed": "∀ {k T : ℕ}, 0 < k → 2 ≤ T → ∀ (s : ℝ) (M : FacilityReallocation.OnlineMechanism (2 * k) T), FacilityReallocation.IsStrategyProof M → ENNReal.ofReal (FacilityReallocation.optRatio (2 * k)) ≤ FacilityReallocation.compRatio s M + ENNReal.ofReal (8 / ((↑k : ℝ) * √((↑T : ℝ) - 1)))"
+    },
+    {
+      "name": "FacilityReallocation.lowerMedian_attains_ratio",
+      "statement": "∀ {n T : ℕ} (hn : 0 < n), 0 < T → ∀ (s : ℝ), FacilityReallocation.IsStrategyProof (FacilityReallocation.lowerMedianMech n hn T) ∧ FacilityReallocation.compRatio s (FacilityReallocation.lowerMedianMech n hn T) ≤ ENNReal.ofReal (FacilityReallocation.optRatio n) ∧ ∀ (x : Fin n → Fin T → ℝ), FacilityReallocation.optCost s x = 0 → FacilityReallocation.socialCost s x ((FacilityReallocation.lowerMedianMech n hn T).eval x) = 0",
+      "statement_sha256": "e94a921b7710c6e75813c5821b0b1985a5de7b45e40089a423db114f272e8598"
+    },
+    {
+      "name": "FacilityReallocation.odd_competitive_ratio_lower_bound",
+      "statement": "∀ {n T : ℕ}, Odd n → 2 ≤ T → ∀ (s : ℝ) (M : FacilityReallocation.OnlineMechanism n T), FacilityReallocation.IsStrategyProof M → ENNReal.ofReal (FacilityReallocation.optRatio n) ≤ FacilityReallocation.compRatio s M",
+      "statement_sha256": "270b1d86dc36a2414379e94e0090418a3dccf2657d68e327cadd3d3c950ee6fd"
+    },
+    {
+      "name": "FacilityReallocation.optCost_attained",
+      "statement": "∀ {n T : ℕ} (s : ℝ) (x : Fin n → Fin T → ℝ), ∃ (v : Fin T → ℝ), FacilityReallocation.socialCost s x v = FacilityReallocation.optCost s x",
+      "statement_sha256": "4198b9b1f989aaa8b5b1d9bef7d748cd004ea08d0ced0126e74174d6e6eb6364"
+    },
+    {
+      "name": "FacilityReallocation.optimal_competitive_ratio",
+      "statement": "∀ (n : ℕ) (hn : 0 < n), (∀ (T : ℕ), 0 < T → FacilityReallocation.IsStrategyProof (FacilityReallocation.lowerMedianMech n hn T)) ∧ (∀ (T : ℕ), 0 < T → ∀ (s : ℝ) (x : Fin n → Fin T → ℝ), FacilityReallocation.optCost s x = 0 → FacilityReallocation.socialCost s x ((FacilityReallocation.lowerMedianMech n hn T).eval x) = 0) ∧ (FacilityReallocation.familyCompRatio fun (T : ℕ) (x : 0 < T) (x_1 : ℝ) => FacilityReallocation.lowerMedianMech n hn T) = ENNReal.ofReal (FacilityReallocation.optRatio n) ∧ ∀ (M : (T : ℕ) → 0 < T → ℝ → FacilityReallocation.OnlineMechanism n T), (∀ (T : ℕ) (hT : 0 < T) (s : ℝ), FacilityReallocation.IsStrategyProof (M T hT s)) → ENNReal.ofReal (FacilityReallocation.optRatio n) ≤ FacilityReallocation.familyCompRatio M",
+      "statement_sha256": "4b99014d5ad90d54cc020dc22054257e12431f90a43f81c841b95ea4b47e62ca"
+    },
+    {
+      "name": "FacilityReallocation.prefix_stays_at_start_of_strict_improvement",
+      "statement": "∀ {n T : ℕ}, 0 < n → 2 ≤ T → ∀ (s : ℝ) (M : FacilityReallocation.OnlineMechanism n T), FacilityReallocation.IsStrategyProof M → FacilityReallocation.compRatio s M < ENNReal.ofReal (FacilityReallocation.optRatio n) → ∀ m < T, ∀ (x : Fin n → Fin T → ℝ), (∀ (u : Fin T), ↑u < m → {i : Fin n | x i u ≠ s}.card ≤ (n + 1) / 2) → ∀ (u : Fin T), ↑u < m → M.eval x u = s",
+      "statement_sha256": "bd173796f05fdd9a801e01aff8956351672f631dd808cd142c116592cd4b9eb4",
+      "statement_typed": "∀ {n T : ℕ}, 0 < n → 2 ≤ T → ∀ (s : ℝ) (M : FacilityReallocation.OnlineMechanism n T), FacilityReallocation.IsStrategyProof M → FacilityReallocation.compRatio s M < ENNReal.ofReal (FacilityReallocation.optRatio n) → ∀ m < T, ∀ (x : Fin n → Fin T → ℝ), (∀ (u : Fin T), (↑u : ℕ) < m → {i : Fin n | x i u ≠ s}.card ≤ (n + 1) / 2) → ∀ (u : Fin T), (↑u : ℕ) < m → M.eval x u = s"
+    }
+  ]
+}

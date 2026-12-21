@@ -1,0 +1,251 @@
+{
+  "schema_version": 2,
+  "target": "FacilityReallocation",
+  "spec_module": "Challenge",
+  "sources_sha256": "c80bfc46e58db635e59b080bb05de3b18c3628bd56bf15e2881178114d82b3d2",
+  "discipline": "econ-finance",
+  "scope": {
+    "axiom_reports": 70,
+    "specification_definitions": 10,
+    "compared_theorems": 6,
+    "supporting": 64,
+    "note": "axiom_reports counts the 70 explicitly listed #print axioms queries in Verify.lean (6 compared core theorems and 64 supporting library lemmas), not every public declaration across the package or Sanity.lean."
+  },
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "claims": [
+    {
+      "claim_id": "C1",
+      "informal_statement": "For every `n, T, s, x`, the offline infimum `optCost s x` is attained by a path `v : Fin T → ℝ`, establishing `optCost s x = min_{v ∈ ℝ^T} C_x(v)`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "FacilityReallocation.optCost_attained",
+      "lean_statement_sha256": "4198b9b1f989aaa8b5b1d9bef7d748cd004ea08d0ced0126e74174d6e6eb6364",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
+    },
+    {
+      "claim_id": "C2",
+      "informal_statement": "For every `n ≥ 1`, `T ≥ 1`, `s ∈ ℝ`, the stagewise `⌈n/2⌉`-th smallest report mechanism `lowerMedianMech` is individually strategy-proof, has competitive ratio `ρ_{n,T,s} ≤ R_n`, and incurs zero cost on every zero-optimum input.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "FacilityReallocation.lowerMedian_attains_ratio",
+      "lean_statement_sha256": "e94a921b7710c6e75813c5821b0b1985a5de7b45e40089a423db114f272e8598",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "FacilityReallocation.Sanity.witness_lowerMedian_attains_ratio"
+    },
+    {
+      "claim_id": "C3",
+      "informal_statement": "For every `n ≥ 1`, `T ≥ 2`, `s ∈ ℝ`, and deterministic online strategy-proof mechanism `M` with `ρ_{n,T,s}(M) < R_n`, on any prefix of length `m < T` with at most `⌈n/2⌉` reports different from `s` at each stage, every output through stage `m` equals `s`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "FacilityReallocation.prefix_stays_at_start_of_strict_improvement",
+      "lean_statement_sha256": "bd173796f05fdd9a801e01aff8956351672f631dd808cd142c116592cd4b9eb4",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "FacilityReallocation.Sanity.witness_prefix_stays_at_start_of_strict_improvement"
+    },
+    {
+      "claim_id": "C4",
+      "informal_statement": "For every odd `n ≥ 1`, `T ≥ 2`, `s ∈ ℝ`, and deterministic online strategy-proof mechanism `M`, `ρ_{n,T,s}(M) ≥ R_n = (n + 3) / (n + 1)`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "FacilityReallocation.odd_competitive_ratio_lower_bound",
+      "lean_statement_sha256": "270b1d86dc36a2414379e94e0090418a3dccf2657d68e327cadd3d3c950ee6fd",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "FacilityReallocation.Sanity.witness_odd_competitive_ratio_lower_bound"
+    },
+    {
+      "claim_id": "C5",
+      "informal_statement": "For every even `n = 2k` (`k ≥ 1`), `T ≥ 2`, `s ∈ ℝ`, and deterministic online strategy-proof mechanism `M`, `ρ_{2k,T,s}(M) ≥ R_{2k} - 8 / (k √(T - 1))` (expressed without clamping in `ENNReal` as `R_{2k} ≤ ρ_{2k,T,s}(M) + 8 / (k √(T - 1))`).",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "FacilityReallocation.even_finite_horizon_lower_bound",
+      "lean_statement_sha256": "5c0b2193619e0f09b8bc5253a5cae3e5163ecad619df8fc5dcd59d946e3239d6",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "FacilityReallocation.Sanity.witness_even_finite_horizon_lower_bound"
+    },
+    {
+      "claim_id": "C6",
+      "informal_statement": "For every `n ≥ 1`, over all families of deterministic online individually strategy-proof mechanisms `M(T, s)`, `lowerMedianMech` is individually strategy-proof, gives zero cost on zero-optimum inputs, and attains the exact minimum `ρ_n(lowerMedianMech) = R_n ≤ ρ_n(M)`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "FacilityReallocation.optimal_competitive_ratio",
+      "lean_statement_sha256": "4b99014d5ad90d54cc020dc22054257e12431f90a43f81c841b95ea4b47e62ca",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "FacilityReallocation.Sanity.witness_optimal_competitive_ratio"
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "FacilityReallocation.OnlineMechanism",
+      "discipline": "econ-finance",
+      "canonical_reference": "De Keijzer and Wojtczak, Facility Reallocation on the Line (arXiv:2103.12894v1), §§2, 5 as specified in sources/target.md, Model, first paragraph.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "A single real path is determined by the report matrix. Equal histories through t give equal outputs at t. The fixed-start rule can be chosen separately for every s and T. Memory, identity dependence and arbitrary real reports remain available."
+    },
+    {
+      "decl": "FacilityReallocation.IsStrategyProof",
+      "discipline": "econ-finance",
+      "canonical_reference": "De Keijzer and Wojtczak, Facility Reallocation on the Line (arXiv:2103.12894v1), §§2, 6 as specified in sources/target.md, Model, unilateral deviation inequality.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Every agent may replace a whole row. Both sums use the original true locations, hold other rows fixed and charge only service distance. This is individual truthfulness without transfers."
+    },
+    {
+      "decl": "FacilityReallocation.prevPos",
+      "discipline": "econ-finance",
+      "canonical_reference": "De Keijzer and Wojtczak, Facility Reallocation on the Line (arXiv:2103.12894v1), §2, starting position convention in sources/target.md, Model.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Fin index zero denotes the first decision stage. Its predecessor is the public start. Every later predecessor is the immediately preceding path entry."
+    },
+    {
+      "decl": "FacilityReallocation.socialCost",
+      "discipline": "econ-finance",
+      "canonical_reference": "De Keijzer and Wojtczak, Facility Reallocation on the Line (arXiv:2103.12894v1), §2, C_x(v) in sources/target.md, Model.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Every stage charges one absolute movement from the previous position plus the sum of all absolute service distances. The first movement is included and there is no terminal return."
+    },
+    {
+      "decl": "FacilityReallocation.optCost",
+      "discipline": "econ-finance",
+      "canonical_reference": "De Keijzer and Wojtczak, Facility Reallocation on the Line (arXiv:2103.12894v1), §2, offline minimum in sources/target.md, Model and the informal claim ledger C1.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The infimum ranges over every real path for the full input. Existence of the constant path and nonnegativity make the infimum meaningful. C1 supplies a minimizer."
+    },
+    {
+      "decl": "FacilityReallocation.compRatio",
+      "discipline": "econ-finance",
+      "canonical_reference": "De Keijzer and Wojtczak, Facility Reallocation on the Line (arXiv:2103.12894v1), §5 as specified in sources/target.md, Model, fixed-horizon positive-optimum supremum.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The ratio is purely multiplicative. The proof index admits precisely positive optima. Extended nonnegative reals retain unbounded ratios. C2 and C6 separately ensure zero cost for the median on excluded inputs."
+    },
+    {
+      "decl": "FacilityReallocation.familyCompRatio",
+      "discipline": "econ-finance",
+      "canonical_reference": "sources/target.md, Model, fixed-n family supremum extending the ratio in arXiv:2103.12894v1 §5.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "All positive horizons and all real starts enter, with the same start selecting the mechanism and evaluating its cost. No consistency between horizons or starts is imposed. C6 quantifies over every pointwise strategy-proof family."
+    },
+    {
+      "decl": "FacilityReallocation.optRatio",
+      "discipline": "econ-finance",
+      "canonical_reference": "De Keijzer and Wojtczak, Facility Reallocation on the Line (arXiv:2103.12894v1), Theorem 4 and §7 conjecture, parity formulas in sources/target.md, Theorem.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Real arithmetic gives (n+3)/(n+1) for odd n and (n+4)/n for even positive n. The totalized value at zero is outside every ratio claim."
+    },
+    {
+      "decl": "FacilityReallocation.lowerMedian",
+      "discipline": "econ-finance",
+      "canonical_reference": "De Keijzer and Wojtczak, Facility Reallocation on the Line (arXiv:2103.12894v1), Theorem 4, order statistic in sources/target.md, Theorem and sources/proof.md §5.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For a nonempty tuple, the sorting permutation at zero-based rank floor((n−1)/2) selects the entry of one-based rank ceil(n/2), including ties and singletons."
+    },
+    {
+      "decl": "FacilityReallocation.lowerMedianMech",
+      "discipline": "econ-finance",
+      "canonical_reference": "De Keijzer and Wojtczak, Facility Reallocation on the Line (arXiv:2103.12894v1), Theorem 4, stagewise rule in sources/target.md, Theorem and sources/proof.md §5.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Each output uses the current report column alone. This defines the candidate. No such memorylessness assumption is placed on competitors."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "FacilityReallocation.IsStrategyProof",
+      "kind": "nat_truncating_sub",
+      "justification": "Both distances subtract real positions before absolute value. Finite indices only select rows and stages. No natural subtraction enters either sum."
+    },
+    {
+      "declaration": "FacilityReallocation.compRatio",
+      "kind": "division_operator",
+      "justification": "The denominator is a strictly positive real by the inner proof index. The real quotient is nonnegative, so ofReal preserves it exactly."
+    },
+    {
+      "declaration": "FacilityReallocation.compRatio",
+      "kind": "junk_value_api",
+      "justification": "The ENNReal supremum is complete, with unbounded ratios giving infinity. Empty proof indices contribute bottom 0. With n,T positive, constant reports s+1 force cost at least 1 by first movement and service, so admissible inputs exist."
+    },
+    {
+      "declaration": "FacilityReallocation.even_finite_horizon_lower_bound",
+      "kind": "division_operator",
+      "justification": "k ≥ 1 and T ≥ 2 imply k√(T−1) ≥ 1 in ℝ. Thus the correction is finite and positive before ofReal."
+    },
+    {
+      "declaration": "FacilityReallocation.even_finite_horizon_lower_bound",
+      "kind": "junk_value_api",
+      "justification": "Real.sqrt sees a real argument at least 1, including exactly 1 at T = 2. Its behavior at negative inputs is irrelevant."
+    },
+    {
+      "declaration": "FacilityReallocation.even_finite_horizon_lower_bound",
+      "kind": "nat_truncating_sub",
+      "justification": "The typed statement casts T to ℝ before subtraction. Even a natural predecessor would be exact under T ≥ 2."
+    },
+    {
+      "declaration": "FacilityReallocation.familyCompRatio",
+      "kind": "junk_value_api",
+      "justification": "The ENNReal iSup over T, positivity proofs and starts includes T = 1, s = 0. The empty T = 0 proof index contributes 0 and unbounded values give infinity."
+    },
+    {
+      "declaration": "FacilityReallocation.lowerMedian",
+      "kind": "division_operator",
+      "justification": "Natural division by 2 intentionally floors the zero-based rank to k−1 for n = 2k and k for n = 2k+1."
+    },
+    {
+      "declaration": "FacilityReallocation.lowerMedian",
+      "kind": "nat_truncating_sub",
+      "justification": "The explicit proof 0 < n protects n−1. For n = 1 the index is exactly 0."
+    },
+    {
+      "declaration": "FacilityReallocation.optCost",
+      "kind": "junk_value_api",
+      "justification": "The constant path at s belongs to the domain for all dimensions, including T = 0. Absolute distances give the lower bound 0. The real sInf is defined on a nonempty bounded-below range and C1 asserts attainment."
+    },
+    {
+      "declaration": "FacilityReallocation.optRatio",
+      "kind": "division_operator",
+      "justification": "The divisions are real. Odd n has n+1 positive. All even applications have n ≥ 2 from positivity or n = 2k with k positive. The unused n = 0 branch returns totalized 4/0."
+    },
+    {
+      "declaration": "FacilityReallocation.prefix_stays_at_start_of_strict_improvement",
+      "kind": "division_operator",
+      "justification": "Natural floor division (n+1)/2 gives k for n = 2k and k+1 for n = 2k+1, exactly the ceiling required for the per-stage count."
+    },
+    {
+      "declaration": "FacilityReallocation.prevPos",
+      "kind": "nat_truncating_sub",
+      "justification": "The zero branch supplies s. Only positive time indices use the natural predecessor, which is strictly below T."
+    },
+    {
+      "declaration": "FacilityReallocation.socialCost",
+      "kind": "nat_truncating_sub",
+      "justification": "Movement and service differences are real. The only predecessor is inside prevPos, which uses the start at zero and subtracts one only for positive indices."
+    }
+  ],
+  "external_hypotheses": [],
+  "open_problems": [],
+  "out_of_scope_note": "One facility on ℝ with deterministic online individually strategy-proof mechanisms without transfers. The competitive ratio is multiplicative over positive-optimum inputs with no additive term. Offline competitors, randomized rules, coalitional or group-strategy-proof guarantees and bounded-domain mechanisms are outside scope. The benchmark is offline."
+}

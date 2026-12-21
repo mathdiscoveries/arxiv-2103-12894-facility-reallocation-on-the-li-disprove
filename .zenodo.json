@@ -1,0 +1,68 @@
+{
+  "title": "Optimal Competitive Ratios for Deterministic Strategy-Proof Facility Reallocation on the Line (Lean 4 Formalization)",
+  "upload_type": "software",
+  "description": "Pure-kernel Lean 4 (v4.35.0, targeted Mathlib imports) formalization proving 1 main theorem (C6) and 5 supporting propositions (C1-C5; 6/6 compared declarations) for the competitive-ratio optimality conjecture of Bart de Keijzer and Dominik Wojtczak (arXiv:2103.12894v1, Algorithmica 84, 2022). Among all deterministic online individually strategy-proof mechanisms without transfers on the real line for n >= 1 agents, the optimal worst-case competitive ratio is R_n = (n + 3)/(n + 1) for odd n and R_n = (n + 4)/n for even n, attained by the stagewise lower-median mechanism (C2, C6). C1 proves offline cost attainment; C3 proves strict improvement below R_n forces staying at the start on prefixes with at most ceil(n/2) reports away from s per stage; C4 proves the tight R_n lower bound for odd n at every horizon T >= 2; C5 proves R_{2k} <= rho_{2k,T,s}(M) + 8/(k sqrt(T-1)) for even n = 2k and T >= 2 via an adaptive test/reset tree and finite Bernoulli(delta/4) averaging. Zero external hypotheses, zero sorry outside Challenge.lean stubs, zero native_decide, standard axioms only across all explicitly listed theorem and lemma declarations in Verify.lean. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/arxiv-2103-12894-facility-reallocation-on-the-li-disprove",
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "formalization",
+    "algorithmic game theory",
+    "mechanism design",
+    "facility reallocation",
+    "strategy-proofness",
+    "competitive ratio"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/arxiv-2103-12894-facility-reallocation-on-the-li-disprove",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2103.12894",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.1007/s00453-022-00993-1",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1905.12379",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2106.03457",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://ojs.aaai.org/index.php/AAAI/article/view/25725",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.1007/978-981-97-7752-5_17",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2610.22824",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://doi.org/10.1609/aaai.v37i5.25725",
+      "relation": "references",
+      "resource_type": "publication-article"
+    }
+  ]
+}

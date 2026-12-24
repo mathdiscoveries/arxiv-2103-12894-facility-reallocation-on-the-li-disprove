@@ -31,9 +31,9 @@ sources:
     id: "https://arxiv.org/abs/2103.12894"
     type: paper
     location: "arXiv:2103.12894v1 (Section 2, Section 5, Theorem 4, Section 7 p. 25); Algorithmica 84 (2022), doi:10.1007/s00453-022-00993-1 (preliminary IJCAI 2018)"
-    relationship: background
+    relationship: formalizes
     author_endorsement: not-contacted
-    note: "Primary open-access target preprint read directly: poses the competitive-ratio optimality conjecture proved by C1-C6 and introduces the lower-median mechanism of Theorem 4."
+    note: "Primary open-access target preprint read directly: its Theorem 4 establishes the stagewise lower-median mechanism and upper bound formalized in C2, while its Section 7 (p. 25) poses the competitive-ratio optimality conjecture addressed by the matching lower bounds and optimality theorem in C3-C6."
   - title: "Facility Reallocation on the Line (Algorithmica)"
     authors:
       - "Bart de Keijzer"

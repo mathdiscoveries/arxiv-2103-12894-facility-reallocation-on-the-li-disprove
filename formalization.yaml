@@ -93,7 +93,7 @@ sources:
       - "Wai-Lun Lo"
     id: "https://doi.org/10.1007/978-981-97-7752-5_17"
     type: paper
-    location: "IJTCS-FAW (2024), doi:10.1007/978-981-97-7752-5_17"
+    location: "Lecture Notes in Computer Science (2025), 211-224 (IJTCS-FAW 2024), doi:10.1007/978-981-97-7752-5_17"
     relationship: background
     author_endorsement: not-contacted
     note: "Related study of randomized capacitated multi-stage strategy-proof mechanisms (metadata and abstract checked; full text not read)."

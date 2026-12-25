@@ -43,7 +43,7 @@ sources:
     location: "Algorithmica 84 (2022)"
     relationship: background
     author_endorsement: not-contacted
-    note: "Published journal record corresponding to arXiv:2103.12894v1 (paywalled PDF not read directly; metadata verified)."
+    note: "Published journal record corresponding to arXiv:2103.12894v1 (journal PDF not read directly; metadata verified)."
   - title: "Reallocating Multiple Facilities on the Line"
     authors:
       - "Dimitris Fotakis"

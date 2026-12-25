@@ -1,0 +1,110 @@
+{
+  "checks": [
+    {
+      "detail": "verified 2401 grid quadruples and n=1..14 median bounds",
+      "name": "local_steps",
+      "ok": true
+    },
+    {
+      "detail": "verified 65536 binary-cut test/path pairs at L=7",
+      "name": "disjoint_runs",
+      "ok": true
+    },
+    {
+      "detail": "verified 768 adaptive branches across k in (1,2,4)",
+      "name": "prefix_and_averaging",
+      "ok": true
+    },
+    {
+      "detail": "verified degree<=6 polynomial identity on 49 grid points",
+      "name": "finite_horizon_algebra",
+      "ok": true
+    },
+    {
+      "detail": "n=2, T=2, s=0 phantomZeroMech worst ratio = 3/2 across 625 inputs",
+      "name": "phantom_zero_witness",
+      "ok": true
+    }
+  ],
+  "input_params": [
+    {
+      "key": "run_cut_length",
+      "note": "input_param: horizon length in exhaustive disjoint-run check",
+      "raw": "7"
+    },
+    {
+      "key": "tree_depth",
+      "note": "input_param: branch depth in finite Bernoulli averaging check",
+      "raw": "8"
+    }
+  ],
+  "schema": "paper-numbers-v1",
+  "tables": {
+    "ratio_table": "$1$ & Odd & $1$ & $2$ & $2/1$ (exact) & $2/1$ (exact) \\\\\n$2$ & Even & $1$ & $3$ & $11/5$ ($2.200$) & $73/25$ ($2.920$) \\\\\n$3$ & Odd & $2$ & $3/2$ & $3/2$ (exact) & $3/2$ (exact) \\\\\n$4$ & Even & $2$ & $2$ & $8/5$ ($1.600$) & $49/25$ ($1.960$) \\\\\n$5$ & Odd & $3$ & $4/3$ & $4/3$ (exact) & $4/3$ (exact) \\\\\n$6$ & Even & $3$ & $5/3$ & $7/5$ ($1.400$) & $41/25$ ($1.640$) \\\\\n$10$ & Even & $5$ & $7/5$ & $31/25$ ($1.240$) & $173/125$ ($1.384$) \\\\"
+  },
+  "values": {
+    "alg_pts": {
+      "auxiliary": false,
+      "key": "alg_pts",
+      "note": "",
+      "ratio": null,
+      "raw": "49",
+      "tex": "49",
+      "word": "forty-nine"
+    },
+    "grid_quads": {
+      "auxiliary": false,
+      "key": "grid_quads",
+      "note": "",
+      "ratio": null,
+      "raw": "2401",
+      "tex": "2401",
+      "word": "two thousand four hundred one"
+    },
+    "pz_tested": {
+      "auxiliary": false,
+      "key": "pz_tested",
+      "note": "",
+      "ratio": null,
+      "raw": "625",
+      "tex": "625",
+      "word": "six hundred twenty-five"
+    },
+    "run_cut_length": {
+      "auxiliary": false,
+      "key": "run_cut_length",
+      "note": "input_param: horizon length in exhaustive disjoint-run check",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "run_pairs": {
+      "auxiliary": false,
+      "key": "run_pairs",
+      "note": "",
+      "ratio": null,
+      "raw": "65536",
+      "tex": "65{,}536",
+      "word": "sixty-five thousand five hundred thirty-six"
+    },
+    "tree_branches": {
+      "auxiliary": false,
+      "key": "tree_branches",
+      "note": "",
+      "ratio": null,
+      "raw": "768",
+      "tex": "768",
+      "word": "seven hundred sixty-eight"
+    },
+    "tree_depth": {
+      "auxiliary": false,
+      "key": "tree_depth",
+      "note": "input_param: branch depth in finite Bernoulli averaging check",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    }
+  }
+}

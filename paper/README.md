@@ -4,7 +4,8 @@ These are the programs of the paper, with the files they read and write. The Lea
 
 | Program | What it does | Named in | Time |
 | --- | --- | --- | --- |
-| `paper/compute.py` | Exact zero-float verifier for online strategy-proof facility reallocation. | Sections 2, 6 | 15 s |
+| `paper/compute.py` | Exact zero-float verifier for online strategy-proof facility reallocation. | Sections 2, 6 | 1 s |
+| `paper/ouropen_emit.py` | Zero-dependency value emitter for hermetic `compute.py` scripts. | not named in the text | used by `compute.py` |
 
 ## What rests on a program
 
@@ -12,7 +13,7 @@ The paper's list of its claims ties no statement to a program.
 
 ## How to run
 
-Go to the folder of a program and start it there with `python3`. The programs with a time were run so, in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte. Pictures were not compared: they, their file sizes and their checksums depend on the drawing library.
+Go to the folder of a program and start it there with `python3`. The programs with a time were run so, in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte.
 They need Python 3 and no other package.
 
 ## Files that the paper promises
@@ -21,7 +22,7 @@ They need Python 3 and no other package.
 
 - `evidence/prior-work/searchlog.md`: a copy; the use of our search accounts and the names of our working sessions are taken out; the record files that it names are not here; two printouts of our own check program are left out, whose one hit is candidate C2. SHA-256 of the original: `f1500e769a9034a59358af446de566d50e5f3abcdeb4d5ca8c69b31db61c7afb`; of this copy: `c3b941df4a613cd4740785cdb6f4611a372adbf29fbcb7fffb9cdc579d6f9353`.
 
-These files belong to the edition 2026-12-25-v4 of the paper.
+These files belong to the edition 2026-12-27-v5 of the paper.
 
 ## Checksums
 

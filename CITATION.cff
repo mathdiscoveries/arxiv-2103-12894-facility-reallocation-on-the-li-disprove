@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this formalization, please cite it using the metadata below."
-title: "Optimal Competitive Ratios for Deterministic Strategy-Proof Facility Reallocation on the Line (Lean 4 Formalization)"
+title: "Optimal online reallocation with truthful reports"
 type: software
 authors:
   - family-names: Hughes

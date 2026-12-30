@@ -1,4 +1,4 @@
-# Optimal Competitive Ratios for Deterministic Strategy-Proof Facility Reallocation on the Line (`FacilityReallocation`)
+# Optimal online reallocation with truthful reports
 
 Pure-kernel Lean 4 (`v4.35.0`, Mathlib `v4.35.0`) formalization proving the competitive-ratio optimality conjecture of Bart de Keijzer and Dominik Wojtczak (*Facility Reallocation on the Line*, `arXiv:2103.12894v1`, §7, p. 25; *Algorithmica* **84**, 2022, `doi:10.1007/s00453-022-00993-1`). For every positive integer `n`, among all deterministic online individually strategy-proof mechanisms without transfers on `ℝ`, the optimal worst-case competitive ratio is `R_n = (n + 3) / (n + 1)` for odd `n` and `R_n = (n + 4) / n` for even `n`, attained by the stagewise lower-median mechanism (`⌈n/2⌉`-th smallest current report).
 
